@@ -1,0 +1,58 @@
+export const techStackData = [
+  {
+    id: 'wordpress',
+    name: 'WordPress',
+    role: 'CMS & Content',
+    icon: '/logo_icon/icons8-wordpress-94.png',
+    invertDark: false,
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js',
+    role: 'Web Applications',
+    icon: '/logo_icon/nextdotjs.svg',
+    invertDark: true,
+  },
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    role: 'APIs & Automation',
+    icon: '/logo_icon/nodejs.svg',
+    invertDark: false,
+  },
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    role: 'Interactive UI',
+    icon: '/logo_icon/javascript.svg',
+    invertDark: false,
+  },
+  {
+    id: 'vscode',
+    name: 'VS Code',
+    role: 'Clean Engineering',
+    icon: '/logo_icon/visual-studio-code.svg',
+    invertDark: false,
+  },
+  {
+    id: 'claude',
+    name: 'Claude',
+    role: 'Accelerated QA',
+    icon: '/logo_icon/claude.svg',
+    invertDark: false,
+  },
+  {
+    id: 'claude-code',
+    name: 'Claude Code',
+    role: 'Rapid Prototyping',
+    icon: '/logo_icon/claude-code.svg',
+    invertDark: false,
+  },
+  {
+    id: 'codex',
+    name: 'Codex',
+    role: 'Code Verification',
+    icon: '/logo_icon/codex.svg',
+    invertDark: true,
+  },
+];

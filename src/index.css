@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Tactile studio surface */
+  .studio-card {
+    @apply bg-paper-card dark:bg-paper-cardDark border border-border dark:border-border-dark rounded-3xl shadow-tactile dark:shadow-elevated-dark transition-all duration-300;
+  }
+
+  .studio-card-hover {
+    @apply hover:-translate-y-1 hover:shadow-elevated dark:hover:shadow-elevated-dark hover:border-accent/35 dark:hover:border-accent/40;
+  }
+
+  /* Glassmorphism floating pill */
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .dark .glass-pill {
+    background: rgba(19, 22, 32, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* Tactile pill button shadow */
+  .btn-tactile {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(23, 25, 35, 0.14);
+  }
+
+  .btn-tactile-accent {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 20px -2px rgba(91, 92, 226, 0.42);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(104, 109, 120, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(91, 92, 226, 0.5);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #5B5CE2;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
