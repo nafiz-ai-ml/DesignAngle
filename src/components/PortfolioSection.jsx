@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { ArrowUpRight, ExternalLink, Layers } from 'lucide-react';
+import Reveal from './Reveal';
 
 export default function PortfolioSection({ onSelectProject }) {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -52,9 +53,9 @@ export default function PortfolioSection({ onSelectProject }) {
 
         {/* WIDE EDITORIAL PROJECT CARDS WITH REAL SCREENSHOTS */}
         <div className="space-y-8">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project, idx) => (
+            <Reveal key={project.id} delay={idx * 80}>
             <div
-              key={project.id}
               className="studio-card studio-card-hover p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center group"
             >
               {/* Left Column: Title, Industry, Scope & CTAs */}
@@ -158,6 +159,7 @@ export default function PortfolioSection({ onSelectProject }) {
                 </div>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

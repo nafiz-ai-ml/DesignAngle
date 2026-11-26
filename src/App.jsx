@@ -1,5 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import Lenis from 'lenis';
 import Navbar from './components/Navbar';
+import ScrollProgress from './components/ScrollProgress';
+import Reveal from './components/Reveal';
 import Hero from './components/Hero';
 import ProblemSection from './components/ProblemSection';
 import WhyHumanAgencySection from './components/WhyHumanAgencySection';
@@ -56,6 +59,46 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [estimatorData, setEstimatorData] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const lenisRef = useRef(null);
+
+  // Initialize Lenis buttery-smooth inertia scrolling
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.5,
+    });
+
+    lenisRef.current = lenis;
+
+    let rafId;
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Pause smooth scroll when case study modal is open
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (selectedProject) {
+      lenisRef.current.stop();
+    } else {
+      lenisRef.current.start();
+    }
+  }, [selectedProject]);
 
   useEffect(() => {
     const handleScroll = () => setShowScrollTop(window.scrollY > 400);
@@ -82,10 +125,20 @@ export default function App() {
     if (hash) {
       setTimeout(() => {
         const el = document.querySelector(hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (el) {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(el, { offset: -20, duration: 1.3 });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
       }, 60);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { duration: 1.1 });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
@@ -93,7 +146,11 @@ export default function App() {
     if (currentPage === 'home') {
       const el = document.querySelector('#contact');
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(el, { offset: -20, duration: 1.3 });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
         return;
       }
     }
@@ -101,7 +158,11 @@ export default function App() {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleApplyEstimate = (data) => {
@@ -112,6 +173,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink dark:bg-paper-dark dark:text-gray-100 transition-colors duration-200 selection:bg-accent/20 selection:text-accent">
+      {/* Top Reading / Scroll Progress Bar */}
+      <ScrollProgress />
+
       {/* Global Floating Pill Navbar */}
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
@@ -120,24 +184,28 @@ export default function App() {
         {currentPage === 'home' && (
           <>
             <Hero onOpenContact={handleOpenContact} />
-            <ProblemSection onOpenContact={handleOpenContact} />
-            <WhyHumanAgencySection onOpenContact={handleOpenContact} />
-            <ServicesSection
-              onSelectServiceForEstimator={(serviceName) => {
-                setEstimatorData({ service: serviceName });
-              }}
-              onOpenContact={handleOpenContact}
-              onNavigate={navigateTo}
-            />
-            <PortfolioSection onSelectProject={(project) => setSelectedProject(project)} />
-            <ApproachSection onOpenContact={handleOpenContact} />
-            <FounderSection onOpenContact={handleOpenContact} />
-            <ProjectEstimator onApplyEstimate={handleApplyEstimate} />
+            <Reveal><ProblemSection onOpenContact={handleOpenContact} /></Reveal>
+            <Reveal><WhyHumanAgencySection onOpenContact={handleOpenContact} /></Reveal>
+            <Reveal>
+              <ServicesSection
+                onSelectServiceForEstimator={(serviceName) => {
+                  setEstimatorData({ service: serviceName });
+                }}
+                onOpenContact={handleOpenContact}
+                onNavigate={navigateTo}
+              />
+            </Reveal>
+            <Reveal><PortfolioSection onSelectProject={(project) => setSelectedProject(project)} /></Reveal>
+            <Reveal><ApproachSection onOpenContact={handleOpenContact} /></Reveal>
+            <Reveal><FounderSection onOpenContact={handleOpenContact} /></Reveal>
+            <Reveal><ProjectEstimator onApplyEstimate={handleApplyEstimate} /></Reveal>
             <FaqSection onOpenContact={handleOpenContact} />
-            <ContactSection
-              prepopulatedData={estimatorData}
-              onOpenPrivacy={() => navigateTo('privacy-policy')}
-            />
+            <Reveal>
+              <ContactSection
+                prepopulatedData={estimatorData}
+                onOpenPrivacy={() => navigateTo('privacy-policy')}
+              />
+            </Reveal>
           </>
         )}
 

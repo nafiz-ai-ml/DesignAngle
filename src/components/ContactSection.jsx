@@ -33,6 +33,7 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
   });
 
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -168,8 +169,10 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError('');
+
     if (formData.website_trap) {
       setSubmitted(true);
       return;
@@ -181,20 +184,40 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
     }
 
     setSubmitting(true);
-    setTimeout(() => {
-      try {
-        const storedInquiries = JSON.parse(localStorage.getItem('designangle_inquiries') || '[]');
-        storedInquiries.push({
-          ...formData,
-          submittedAt: new Date().toISOString()
+
+    const payload = {
+      timestamp: new Date().toISOString(),
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      company: formData.company.trim() || 'Not provided',
+      service: formData.service,
+      budget: formData.budget,
+      contactMethod: formData.contactMethod,
+      description: formData.description.trim(),
+    };
+
+    try {
+      const sheetWebhookUrl = import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL;
+      if (sheetWebhookUrl) {
+        await fetch(sheetWebhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
         });
-        localStorage.setItem('designangle_inquiries', JSON.stringify(storedInquiries));
-      } catch (err) {
-        console.error('Storage error', err);
       }
+
+      const storedInquiries = JSON.parse(localStorage.getItem('designangle_inquiries') || '[]');
+      storedInquiries.push(payload);
+      localStorage.setItem('designangle_inquiries', JSON.stringify(storedInquiries));
+
       setSubmitting(false);
       setSubmitted(true);
-    }, 700);
+    } catch (err) {
+      console.error('Submission error:', err);
+      setSubmitting(false);
+      setSubmitError('Network error while sending your inquiry. Please try again or email inquiries@designangle.agency directly.');
+    }
   };
 
   const handleReset = () => {
@@ -637,6 +660,12 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
                           </div>
                         </div>
 
+                        {submitError && (
+                          <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-600 dark:text-red-400">
+                            {submitError}
+                          </div>
+                        )}
+
                         <div className="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
                           <button
                             type="button"
@@ -749,6 +778,12 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
                             </button>.
                           </span>
                         </div>
+
+                        {submitError && (
+                          <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-600 dark:text-red-400">
+                            {submitError}
+                          </div>
+                        )}
 
                         <div className="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
                           <button

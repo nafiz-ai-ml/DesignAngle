@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import ThemeToggle from './ThemeToggle';
-import { Menu, X, ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 
 export default function Navbar({ currentPage, onNavigate }) {
   const { theme } = useTheme();
@@ -85,7 +85,7 @@ export default function Navbar({ currentPage, onNavigate }) {
             })}
           </nav>
 
-          {/* Right Controls: Modern Light/Dark Toggle + CTA */}
+          {/* Right Controls: Modern Light/Dark Toggle + CTA + Stylish 2-Line Hamburger */}
           <div className="flex items-center gap-2.5">
             <div className="hidden sm:block">
               <ThemeToggle />
@@ -106,35 +106,62 @@ export default function Navbar({ currentPage, onNavigate }) {
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </button>
 
+            {/* Stylish 2-Line Morphing Hamburger Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-              className="lg:hidden p-2 rounded-xl border border-border/80 dark:border-border-dark bg-paper/70 dark:bg-paper-subtleDark text-ink dark:text-gray-200"
+              className={`lg:hidden w-10 h-10 rounded-xl border transition-all duration-300 flex items-center justify-center p-2 group ${
+                mobileMenuOpen
+                  ? 'border-accent bg-accent/10 text-accent dark:text-accent-dark'
+                  : 'border-border/80 dark:border-border-dark bg-paper/70 dark:bg-paper-subtleDark text-ink dark:text-gray-200 hover:border-accent/60'
+              }`}
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              <div className="w-5 h-3.5 flex flex-col justify-between items-end">
+                <span
+                  className={`block w-5 h-[2px] rounded-full bg-current origin-center transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    mobileMenuOpen ? 'translate-y-[6px] rotate-45' : ''
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] rounded-full bg-current origin-center transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    mobileMenuOpen
+                      ? 'w-5 -translate-y-[6px] -rotate-45'
+                      : 'w-3.5 group-hover:w-5'
+                  }`}
+                />
+              </div>
             </button>
           </div>
         </div>
 
-        {/* Mobile Floating Dropdown Card */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-2.5 glass-pill rounded-2xl border border-border dark:border-border-dark p-4 shadow-elevated dark:shadow-elevated-dark animate-fade-in">
+        {/* Smooth Animated Mobile Dropdown Card */}
+        <div
+          className={`lg:hidden overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            mobileMenuOpen
+              ? 'max-h-[480px] opacity-100 translate-y-0 scale-100 mt-2.5 pointer-events-auto'
+              : 'max-h-0 opacity-0 -translate-y-3 scale-95 mt-0 pointer-events-none'
+          }`}
+        >
+          <div className="glass-pill rounded-2xl border border-border dark:border-border-dark p-4 shadow-elevated dark:shadow-elevated-dark">
             <div className="flex flex-col space-y-1">
               <div className="flex items-center justify-between px-3 py-2 mb-1 border-b border-border dark:border-border-dark sm:hidden">
                 <span className="text-xs font-mono text-muted">Appearance</span>
                 <ThemeToggle />
               </div>
 
-              {navLinks.map((link) => {
+              {navLinks.map((link, idx) => {
                 const isActive = !link.hash && currentPage === link.page;
                 return (
                   <button
                     key={link.label}
                     type="button"
                     onClick={() => handleNavClick(link)}
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors ${
+                    style={{ transitionDelay: mobileMenuOpen ? `${idx * 35}ms` : '0ms' }}
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-between transition-all duration-300 ${
+                      mobileMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'
+                    } ${
                       isActive
                         ? 'bg-accent/10 text-accent'
                         : 'text-ink dark:text-gray-100 hover:bg-paper dark:hover:bg-paper-subtleDark'
@@ -169,7 +196,7 @@ export default function Navbar({ currentPage, onNavigate }) {
               </div>
             </div>
           </div>
-        )}
+        </div>
       </div>
     </header>
   );
