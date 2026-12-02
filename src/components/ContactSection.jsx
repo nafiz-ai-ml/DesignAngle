@@ -2,33 +2,39 @@ import React, { useState, useEffect } from 'react';
 import {
   Send,
   CheckCircle2,
-  Calendar,
   Mail,
   ArrowRight,
   ArrowLeft,
-  Sparkles,
   Copy,
   Check,
   Video,
   MessageSquare,
-  FileText,
-  HelpCircle,
   Lock
 } from 'lucide-react';
 
 export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
-  const [step, setStep] = useState(1); // 1: Scope, 2: Project Brief, 3: Contact Details
-  const [estimatorLoaded, setEstimatorLoaded] = useState(false);
+  const [step, setStep] = useState(1);
   const [emailCopied, setEmailCopied] = useState(false);
 
   const [formData, setFormData] = useState({
+    // Step 1 — Project Scope
+    service: 'Website Design & Development',
+    industry: 'Plumbing',
+    otherIndustry: '',
+    currentWebsite: '',
+    budget: '$400 – $750',
+    timeline: '2–4 Weeks',
+    // Step 2 — Project Brief
+    businessName: '',
+    businessDescription: '',
+    projectGoals: '',
+    requiredFeatures: '',
+    additionalInfo: '',
+    // Step 3 — Contact Information
     name: '',
     email: '',
-    company: '',
-    service: 'Website Design',
-    budget: '$5,000 – $10,000',
-    description: '',
-    contactMethod: 'Discovery Video Call',
+    country: 'United States',
+    contactMethod: 'Email',
     website_trap: '' // honeypot
   });
 
@@ -42,79 +48,48 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
       setFormData((prev) => ({
         ...prev,
         service: prepopulatedData.service || prev.service,
-        description: prepopulatedData.description || prev.description
+        industry: prepopulatedData.industry || prev.industry,
+        budget: prepopulatedData.budget || prev.budget,
+        projectGoals: prepopulatedData.goals || prev.projectGoals,
       }));
-      setEstimatorLoaded(true);
-      // If description is already prefilled from estimator, jump straight to Step 3 or Step 2 so user sees it
-      if (prepopulatedData.description) {
-        setStep(3);
-      }
     }
   }, [prepopulatedData]);
 
-  const serviceCards = [
-    {
-      title: 'Website Design',
-      desc: 'Bespoke UI/UX & conversion landing pages',
-      icon: '/logo_icon/visual-studio-code.svg',
-      invert: false,
-    },
-    {
-      title: 'Website Development',
-      desc: 'Fast, scalable coded sites & CMS builds',
-      icon: '/logo_icon/javascript.svg',
-      invert: false,
-    },
-    {
-      title: 'WordPress Web Design',
-      desc: 'Elementor, WooCommerce & easy editing',
-      icon: '/logo_icon/icons8-wordpress-94.png',
-      invert: false,
-    },
-    {
-      title: 'Custom Web Application',
-      desc: 'React / Next.js portals, SaaS & dashboards',
-      icon: '/logo_icon/nextdotjs.svg',
-      invert: true,
-    },
-    {
-      title: 'Website Redesign',
-      desc: 'Modernize outdated sites & boost speed',
-      icon: '/logo_icon/claude.svg',
-      invert: false,
-    },
-    {
-      title: 'Website Maintenance',
-      desc: 'Monthly updates, backups & 24/7 monitoring',
-      icon: '/logo_icon/nodejs.svg',
-      invert: false,
-    },
-    {
-      title: 'Not Sure Yet / Needs Scoping',
-      desc: 'Let us recommend the simplest reliable path',
-      icon: null,
-      invert: false,
-    },
+  const serviceOptions = [
+    'Website Design & Development',
+    'Website Redesign',
+    'AI Visibility',
+    'Website Maintenance & Security',
+    'Not Sure / Need Advice'
+  ];
+
+  const industryOptions = [
+    'Plumbing',
+    'Construction',
+    'Restaurant',
+    'Tourism',
+    'Other'
   ];
 
   const budgetOptions = [
-    '$2,500 – $5,000',
-    '$5,000 – $10,000',
-    '$10,000 – $25,000',
-    '$25,000+',
+    '$150 – $400',
+    '$400 – $750',
+    '$750 – $1,200',
+    '$1,200+',
+    'Monthly ($99 – $349/mo)',
     'Not Sure Yet'
   ];
 
-  const contactMethods = [
-    { id: 'Discovery Video Call', label: '25-Min Video Call', icon: Video },
-    { id: 'Async Loom Audit', label: 'Async Loom Video', icon: MessageSquare },
-    { id: 'Detailed Email Proposal', label: 'Email Discussion', icon: Mail },
+  const timelineOptions = [
+    '2–4 Weeks',
+    '4–6 Weeks',
+    'Flexible'
   ];
 
-  const quickPrompts = [
-    'Our current website feels outdated and does not reflect our advisory expertise.',
-    'We need a private client onboarding portal to replace manual PDFs and emails.',
-    'We want website inquiries to sync automatically into our CRM and calendar.'
+  const communicationOptions = [
+    { id: 'Email', label: 'Email', icon: Mail },
+    { id: 'Scheduled video meeting', label: 'Scheduled video meeting', icon: Video },
+    { id: 'Other', label: 'Other (written / walkthrough)', icon: MessageSquare },
   ];
 
   const handleChange = (e) => {
@@ -136,10 +111,11 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
   const validateStep = (targetStep) => {
     const errs = {};
     if (targetStep === 2) {
-      if (!formData.description.trim()) {
-        errs.description = 'Please describe your project goals or current bottleneck.';
-      } else if (formData.description.trim().length < 15) {
-        errs.description = 'Please share at least 15 characters so we can review properly.';
+      if (!formData.businessName.trim()) {
+        errs.businessName = 'Please enter your business name.';
+      }
+      if (!formData.projectGoals.trim() || formData.projectGoals.trim().length < 10) {
+        errs.projectGoals = 'Please share a brief overview of your project goals.';
       }
     }
     if (targetStep === 3) {
@@ -147,12 +123,12 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
         errs.name = 'Please enter your full name.';
       }
       if (!formData.email.trim()) {
-        errs.email = 'Please enter your work email.';
+        errs.email = 'Please enter your business email.';
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-        errs.email = 'Please enter a valid work email address.';
+        errs.email = 'Please enter a valid email address.';
       }
-      if (!formData.description.trim() || formData.description.trim().length < 15) {
-        errs.description = 'Project description is required (at least 15 characters).';
+      if (!formData.country.trim()) {
+        errs.country = 'Please enter your country.';
       }
     }
     setErrors(errs);
@@ -162,10 +138,8 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
   const handleNextStep = () => {
     if (step === 1) {
       setStep(2);
-    } else if (step === 2) {
-      if (validateStep(2)) {
-        setStep(3);
-      }
+    } else if (step === 2 && validateStep(2)) {
+      setStep(3);
     }
   };
 
@@ -178,22 +152,36 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
       return;
     }
 
-    if (!validateStep(3)) {
-      if (errors.description) setStep(2);
-      return;
-    }
+    if (!validateStep(3)) return;
 
     setSubmitting(true);
+
+    const industryLabel =
+      formData.industry === 'Other' && formData.otherIndustry.trim()
+        ? `Other (${formData.otherIndustry.trim()})`
+        : formData.industry;
+
+    const compiledDescription = [
+      `Business: ${formData.businessName} (${industryLabel})`,
+      formData.currentWebsite ? `Website: ${formData.currentWebsite}` : null,
+      `Timeline: ${formData.timeline} | Country: ${formData.country}`,
+      formData.businessDescription ? `About Business: ${formData.businessDescription}` : null,
+      `Goals: ${formData.projectGoals}`,
+      formData.requiredFeatures ? `Pages/Features: ${formData.requiredFeatures}` : null,
+      formData.additionalInfo ? `Additional Info: ${formData.additionalInfo}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     const payload = {
       timestamp: new Date().toISOString(),
       name: formData.name.trim(),
       email: formData.email.trim(),
-      company: formData.company.trim() || 'Not provided',
+      company: formData.businessName.trim() || formData.currentWebsite.trim() || 'Not provided',
       service: formData.service,
       budget: formData.budget,
       contactMethod: formData.contactMethod,
-      description: formData.description.trim(),
+      description: compiledDescription,
     };
 
     try {
@@ -222,77 +210,78 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
 
   const handleReset = () => {
     setFormData({
+      service: 'Website Design & Development',
+      industry: 'Plumbing',
+      otherIndustry: '',
+      currentWebsite: '',
+      budget: '$400 – $750',
+      timeline: '2–4 Weeks',
+      businessName: '',
+      businessDescription: '',
+      projectGoals: '',
+      requiredFeatures: '',
+      additionalInfo: '',
       name: '',
       email: '',
-      company: '',
-      service: 'Website Design & Development',
-      budget: '$5,000 – $10,000',
-      description: '',
-      contactMethod: 'Discovery Video Call',
+      country: 'United States',
+      contactMethod: 'Email',
       website_trap: ''
     });
     setStep(1);
-    setEstimatorLoaded(false);
     setSubmitted(false);
     setErrors({});
+    setSubmitError('');
   };
 
   return (
     <section id="contact" className="py-16 sm:py-20 md:py-28 border-t border-border dark:border-border-dark bg-paper dark:bg-paper-dark transition-colors duration-300 relative overflow-hidden">
-      {/* Subtle Ambient Accent Glow */}
       <div className="absolute -bottom-24 left-1/3 w-[520px] h-[360px] bg-accent/10 dark:bg-accent/15 rounded-full blur-[130px] pointer-events-none -z-0" />
 
       <div className="relative z-10 max-w-content mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* LEFT COLUMN: Editorial Context, 3-Step Next Timeline & Founder Direct */}
+          {/* LEFT COLUMN */}
           <div className="lg:col-span-5 space-y-7">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-border dark:border-border-dark bg-paper-card dark:bg-paper-cardDark shadow-subtle text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-muted dark:text-muted-dark">
                 <span className="text-accent">&gt;</span>
-                <span>Start A Conversation</span>
+                <span>Discuss Your Project</span>
                 <span className="text-accent">&lt;</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink dark:text-white font-heading leading-[1.1]">
-                Let&apos;s architect your next{' '}
+                Tell us about your{' '}
                 <span className="font-serif italic font-normal text-accent dark:text-accent-dark text-[1.12em]">
-                  digital move
+                  project
                 </span>
               </h2>
 
               <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
-                Tell us about your consulting practice and what you want to improve. We review every inquiry personally—no automated sales bots.
+                We review every inquiry personally. If your project is a good fit, we&apos;ll follow up with the next steps, questions, or a tailored proposal.
               </p>
-
-              {/* Live Availability Status Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Accepting Q1–Q2 consulting engagements</span>
-              </div>
             </div>
 
-            {/* What Happens After You Submit (3-Step Vertical Timeline) */}
+            {/* What Happens Next */}
             <div className="studio-card p-5 sm:p-6 space-y-4">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-ink dark:text-white block pb-2 border-b border-border dark:border-border-dark">
-                What happens after you submit
+                What Happens After Submission
               </span>
 
               <div className="space-y-4">
                 {[
                   {
                     num: '01',
-                    title: 'Personal Review (< 24 hrs)',
-                    desc: 'Nafiz audits your current website, inquiry journey, and brief.'
+                    title: 'Personal Review',
+                    desc: 'Nafiz reviews your business details, current website (if any), and project goals.'
                   },
                   {
                     num: '02',
-                    title: '25-Min Discovery Call',
-                    desc: 'We discuss positioning, scope boundaries, and simplest reliable tech.'
+                    title: 'Async Follow-Up or Call',
+                    desc: 'We communicate via email, written discussions, recorded walkthroughs, or a scheduled call—whichever fits you best.'
                   },
                   {
                     num: '03',
-                    title: 'Fixed-Scope Roadmap',
-                    desc: 'You receive an itemized proposal with clear deliverables & timeline.'
+                    title: 'Clear Scope & Proposal',
+                    desc: 'You receive transparent deliverables, timeline expectations, and a tailored quote.'
                   }
                 ].map((item) => (
                   <div key={item.num} className="flex items-start gap-3.5">
@@ -312,7 +301,7 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
               </div>
             </div>
 
-            {/* Founder Direct & 1-Click Email Copy */}
+            {/* Direct Email Card */}
             <div className="p-4 sm:p-5 rounded-2xl border border-border dark:border-border-dark bg-paper-card dark:bg-paper-cardDark shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <img
@@ -350,10 +339,9 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: PREMIUM 3-STEP PROJECT INQUIRY & DISCOVERY WIZARD */}
+          {/* RIGHT COLUMN: 3-STEP PROJECT INQUIRY WIZARD */}
           <div className="lg:col-span-7">
             <div className="studio-card overflow-hidden">
-              {/* Top Progress Bar */}
               {!submitted && (
                 <div className="h-1.5 w-full bg-paper-subtle dark:bg-paper-subtleDark">
                   <div
@@ -365,95 +353,57 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
 
               <div className="p-6 sm:p-9 lg:p-10">
                 {submitted ? (
-                  /* CONFIRMATION RECEIPT STATE */
-                  <div className="py-6 space-y-7 animate-fade-in">
-                    <div className="flex flex-col items-center text-center space-y-3">
-                      <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                        <CheckCircle2 className="w-9 h-9" />
-                      </div>
+                  <div className="py-6 space-y-6 animate-fade-in text-center">
+                    <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                      <CheckCircle2 className="w-9 h-9" />
+                    </div>
+                    <div className="space-y-2">
                       <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-                        Inquiry Logged Successfully
+                        Inquiry Received
                       </span>
                       <h3 className="text-2xl sm:text-3xl font-extrabold text-ink dark:text-white font-heading">
                         Thank you, {formData.name}.
                       </h3>
-                      <p className="text-sm text-muted dark:text-muted-dark max-w-md">
-                        Nafiz will personally review your brief and reply to <strong className="text-ink dark:text-white">{formData.email}</strong> within 24 business hours.
+                      <p className="text-sm text-muted dark:text-muted-dark max-w-md mx-auto leading-relaxed">
+                        We review every inquiry personally. If your project is a good fit, we&apos;ll follow up at <strong className="text-ink dark:text-white">{formData.email}</strong> via {formData.contactMethod.toLowerCase()} with next steps, questions, or a tailored proposal.
                       </p>
                     </div>
 
-                    {/* Brief Receipt Card */}
-                    <div className="p-5 rounded-2xl bg-paper dark:bg-paper-subtleDark border border-border dark:border-border-dark space-y-3 text-xs">
-                      <div className="flex items-center justify-between pb-2 border-b border-border dark:border-border-dark font-mono font-bold text-ink dark:text-white">
-                        <span>Submitted Brief Summary</span>
-                        <span className="text-accent">{formData.budget}</span>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-muted dark:text-muted-dark">
-                        <div>
-                          <span className="block text-[10px] uppercase font-mono">Service</span>
-                          <strong className="text-ink dark:text-gray-200">{formData.service}</strong>
-                        </div>
-                        <div>
-                          <span className="block text-[10px] uppercase font-mono">Preferred Format</span>
-                          <strong className="text-ink dark:text-gray-200">{formData.contactMethod}</strong>
-                        </div>
-                      </div>
+                    <div className="p-4 rounded-2xl bg-paper dark:bg-paper-subtleDark border border-border dark:border-border-dark max-w-md mx-auto text-left text-xs space-y-1.5">
+                      <p><strong>Service:</strong> {formData.service}</p>
+                      <p><strong>Industry:</strong> {formData.industry}</p>
+                      <p><strong>Budget:</strong> {formData.budget}</p>
+                      <p><strong>Timeline:</strong> {formData.timeline}</p>
                     </div>
 
-                    {/* Immediate Calendar Booking CTA */}
-                    <div className="p-5 rounded-2xl bg-gradient-to-br from-accent/10 to-indigo-500/10 border border-accent/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                      <div className="space-y-1">
-                        <p className="text-sm font-bold text-ink dark:text-white font-heading flex items-center gap-1.5">
-                          <Sparkles className="w-4 h-4 text-accent" />
-                          <span>Want to skip the email back-and-forth?</span>
-                        </p>
-                        <p className="text-xs text-muted dark:text-muted-dark">
-                          Book your 25-minute discovery call directly on our calendar.
-                        </p>
-                      </div>
-                      <a
-                        href="https://calendly.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-semibold btn-tactile-accent shrink-0"
-                      >
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>Schedule Call</span>
-                      </a>
-                    </div>
-
-                    <div className="text-center">
-                      <button
-                        type="button"
-                        onClick={handleReset}
-                        className="text-xs font-medium text-muted hover:text-ink dark:hover:text-white underline underline-offset-4"
-                      >
-                        Submit another inquiry
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="text-xs font-medium text-muted hover:text-ink dark:hover:text-white underline underline-offset-4"
+                    >
+                      Submit another inquiry
+                    </button>
                   </div>
                 ) : (
-                  /* 3-STEP WIZARD FORM */
                   <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                    {/* Wizard Step Header */}
+                    {/* Wizard Header */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border dark:border-border-dark">
                       <div>
                         <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-accent">
                           Step 0{step} of 03
                         </span>
                         <h3 className="text-xl font-extrabold text-ink dark:text-white font-heading">
-                          {step === 1 && 'Scope & Investment'}
-                          {step === 2 && 'Project Goals & Context'}
-                          {step === 3 && 'Your Contact Details'}
+                          {step === 1 && 'Project Scope'}
+                          {step === 2 && 'Project Brief'}
+                          {step === 3 && 'Contact Information'}
                         </h3>
                       </div>
 
-                      {/* Clickable Stepper Pills */}
                       <div className="flex items-center gap-1.5">
                         {[
                           { num: 1, label: 'Scope' },
                           { num: 2, label: 'Brief' },
-                          { num: 3, label: 'Details' },
+                          { num: 3, label: 'Contact' },
                         ].map((s) => (
                           <button
                             key={s.num}
@@ -477,19 +427,6 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
                       </div>
                     </div>
 
-                    {estimatorLoaded && (
-                      <div className="px-3.5 py-2 rounded-xl bg-accent/10 border border-accent/25 text-xs font-medium text-accent dark:text-accent-dark flex items-center justify-between gap-2">
-                        <span>✦ Scope Estimator configuration loaded into your brief.</span>
-                        <button
-                          type="button"
-                          onClick={() => setStep(1)}
-                          className="underline font-bold shrink-0"
-                        >
-                          Edit Scope
-                        </button>
-                      </div>
-                    )}
-
                     {/* Honeypot */}
                     <input
                       type="text"
@@ -501,71 +438,111 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
                       className="hidden"
                     />
 
-                    {/* STEP 1: SERVICE & BUDGET */}
+                    {/* STEP 1 — PROJECT SCOPE */}
                     {step === 1 && (
-                      <div className="space-y-6 animate-fade-in">
-                        <div className="space-y-2.5">
+                      <div className="space-y-5 animate-fade-in">
+                        <div className="space-y-2">
                           <label className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
-                            What are we building together? <span className="text-red-500">*</span>
+                            Service Required <span className="text-red-500">*</span>
                           </label>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            {serviceCards.map((card) => {
-                              const isSelected = formData.service === card.title;
-                              return (
-                                <button
-                                  key={card.title}
-                                  type="button"
-                                  onClick={() => setFormData((prev) => ({ ...prev, service: card.title }))}
-                                  className={`p-4 rounded-2xl border text-left transition-all flex items-start gap-3 ${
-                                    isSelected
-                                      ? 'border-accent bg-accent/5 dark:bg-accent/15 ring-2 ring-accent/20 shadow-subtle'
-                                      : 'border-border dark:border-border-dark bg-paper/50 dark:bg-paper-subtleDark/50 hover:border-accent/40'
-                                  }`}
-                                >
-                                  <div className="w-9 h-9 rounded-xl bg-paper-card dark:bg-paper-cardDark border border-border dark:border-border-dark flex items-center justify-center p-1.5 shrink-0">
-                                    {card.icon ? (
-                                      <img
-                                        src={card.icon}
-                                        alt={card.title}
-                                        className={`w-5 h-5 object-contain ${card.invert ? 'dark:invert' : ''}`}
-                                      />
-                                    ) : (
-                                      <HelpCircle className="w-4 h-4 text-accent" />
-                                    )}
-                                  </div>
-                                  <div>
-                                    <span className="text-xs sm:text-sm font-bold text-ink dark:text-white font-heading block leading-snug">
-                                      {card.title}
-                                    </span>
-                                    <span className="text-[11px] text-muted dark:text-muted-dark block mt-0.5">
-                                      {card.desc}
-                                    </span>
-                                  </div>
-                                </button>
-                              );
-                            })}
+                          <div className="flex flex-wrap gap-2">
+                            {serviceOptions.map((svc) => (
+                              <button
+                                key={svc}
+                                type="button"
+                                onClick={() => setFormData((prev) => ({ ...prev, service: svc }))}
+                                className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-all ${
+                                  formData.service === svc
+                                    ? 'border-accent bg-accent/10 text-accent dark:text-accent-dark ring-1 ring-accent/25'
+                                    : 'border-border dark:border-border-dark bg-paper/50 dark:bg-paper-subtleDark/50 text-ink/80 dark:text-gray-300 hover:border-accent/40'
+                                }`}
+                              >
+                                {svc}
+                              </button>
+                            ))}
                           </div>
                         </div>
 
-                        <div className="space-y-2.5">
+                        <div className="space-y-2">
                           <label className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
-                            Approximate Budget Range (USD)
+                            Business Industry <span className="text-red-500">*</span>
                           </label>
                           <div className="flex flex-wrap gap-2">
-                            {budgetOptions.map((b) => (
+                            {industryOptions.map((ind) => (
                               <button
-                                key={b}
+                                key={ind}
                                 type="button"
-                                onClick={() => setFormData((prev) => ({ ...prev, budget: b }))}
-                                className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-all ${
-                                  formData.budget === b
-                                    ? 'border-accent bg-ink text-white dark:bg-accent shadow-sm'
+                                onClick={() => setFormData((prev) => ({ ...prev, industry: ind }))}
+                                className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                                  formData.industry === ind
+                                    ? 'border-accent bg-ink text-white dark:bg-accent'
                                     : 'border-border dark:border-border-dark bg-paper/50 dark:bg-paper-subtleDark/50 text-muted hover:border-accent/40'
                                 }`}
                               >
-                                {b}
+                                {ind}
                               </button>
                             ))}
+                          </div>
+                          {formData.industry === 'Other' && (
+                            <input
+                              type="text"
+                              name="otherIndustry"
+                              value={formData.otherIndustry}
+                              onChange={handleChange}
+                              placeholder="Please specify your industry (e.g. Dental Clinic, Real Estate, Retail)"
+                              className="mt-2 w-full px-4 py-2.5 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 focus:border-accent"
+                            />
+                          )}
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label htmlFor="currentWebsite" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                            Current Website URL (Optional)
+                          </label>
+                          <input
+                            id="currentWebsite"
+                            type="text"
+                            name="currentWebsite"
+                            value={formData.currentWebsite}
+                            onChange={handleChange}
+                            placeholder="https://yourbusiness.com"
+                            className="w-full px-4 py-3 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/20"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="space-y-1.5">
+                            <label htmlFor="budget" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                              Approximate Budget (USD)
+                            </label>
+                            <select
+                              id="budget"
+                              name="budget"
+                              value={formData.budget}
+                              onChange={handleChange}
+                              className="w-full px-3.5 py-3 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white focus:border-accent"
+                            >
+                              {budgetOptions.map((b) => (
+                                <option key={b} value={b}>{b}</option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <label htmlFor="timeline" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                              Desired Launch Timeline
+                            </label>
+                            <select
+                              id="timeline"
+                              name="timeline"
+                              value={formData.timeline}
+                              onChange={handleChange}
+                              className="w-full px-3.5 py-3 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white focus:border-accent"
+                            >
+                              {timelineOptions.map((t) => (
+                                <option key={t} value={t}>{t}</option>
+                              ))}
+                            </select>
                           </div>
                         </div>
 
@@ -582,63 +559,194 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
                       </div>
                     )}
 
-                    {/* STEP 2: PROJECT DESCRIPTION & CONTACT PREFERENCE */}
+                    {/* STEP 2 — PROJECT BRIEF */}
                     {step === 2 && (
-                      <div className="space-y-6 animate-fade-in">
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between">
-                            <label htmlFor="description" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
-                              Project Goals &amp; Bottlenecks <span className="text-red-500">*</span>
+                      <div className="space-y-4 animate-fade-in">
+                        <div className="space-y-1.5">
+                          <label htmlFor="businessName" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                            Business Name <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            id="businessName"
+                            type="text"
+                            name="businessName"
+                            value={formData.businessName}
+                            onChange={handleChange}
+                            placeholder="e.g. NorthStar Plumbing Co."
+                            className={`w-full px-4 py-3 rounded-xl text-sm border bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 ${
+                              errors.businessName ? 'border-red-500' : 'border-border dark:border-border-dark focus:border-accent'
+                            }`}
+                          />
+                          {errors.businessName && <p className="text-xs text-red-500">{errors.businessName}</p>}
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label htmlFor="businessDescription" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                            Business Description
+                          </label>
+                          <input
+                            id="businessDescription"
+                            type="text"
+                            name="businessDescription"
+                            value={formData.businessDescription}
+                            onChange={handleChange}
+                            placeholder="Briefly describe what your business does and where you operate"
+                            className="w-full px-4 py-3 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 focus:border-accent"
+                          />
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label htmlFor="projectGoals" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                            Project Goals <span className="text-red-500">*</span>
+                          </label>
+                          <textarea
+                            id="projectGoals"
+                            name="projectGoals"
+                            rows="3"
+                            value={formData.projectGoals}
+                            onChange={handleChange}
+                            placeholder="What do you want this website or update to achieve?"
+                            className={`w-full px-4 py-3 rounded-xl text-sm border bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 ${
+                              errors.projectGoals ? 'border-red-500' : 'border-border dark:border-border-dark focus:border-accent'
+                            }`}
+                          />
+                          {errors.projectGoals && <p className="text-xs text-red-500">{errors.projectGoals}</p>}
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label htmlFor="requiredFeatures" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                            Required Pages or Features
+                          </label>
+                          <input
+                            id="requiredFeatures"
+                            type="text"
+                            name="requiredFeatures"
+                            value={formData.requiredFeatures}
+                            onChange={handleChange}
+                            placeholder="e.g. Service pages, quote form, menu, tour booking inquiry"
+                            className="w-full px-4 py-3 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 focus:border-accent"
+                          />
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label htmlFor="additionalInfo" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                            Additional Information (Optional)
+                          </label>
+                          <textarea
+                            id="additionalInfo"
+                            name="additionalInfo"
+                            rows="2"
+                            value={formData.additionalInfo}
+                            onChange={handleChange}
+                            placeholder="Any reference sites, content readiness notes, or questions?"
+                            className="w-full px-4 py-3 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 focus:border-accent"
+                          />
+                        </div>
+
+                        <div className="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setStep(1)}
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl border border-border dark:border-border-dark text-xs font-semibold text-ink dark:text-gray-200 hover:border-accent"
+                          >
+                            <ArrowLeft className="w-3.5 h-3.5" />
+                            <span>Back</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={handleNextStep}
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-sm font-semibold btn-tactile-accent"
+                          >
+                            <span>Continue to Contact Info</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* STEP 3 — CONTACT INFORMATION */}
+                    {step === 3 && (
+                      <div className="space-y-5 animate-fade-in">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="space-y-1.5">
+                            <label htmlFor="name" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                              Full Name <span className="text-red-500">*</span>
                             </label>
-                            <span className="text-[11px] font-mono text-muted">
-                              {formData.description.length} chars
-                            </span>
+                            <input
+                              id="name"
+                              type="text"
+                              name="name"
+                              value={formData.name}
+                              onChange={handleChange}
+                              placeholder="Your full name"
+                              className={`w-full px-4 py-3 rounded-xl text-sm border bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 ${
+                                errors.name ? 'border-red-500' : 'border-border dark:border-border-dark focus:border-accent'
+                              }`}
+                            />
+                            {errors.name && <p className="text-xs text-red-500">{errors.name}</p>}
                           </div>
 
-                          <textarea
-                            id="description"
-                            name="description"
-                            rows="4"
-                            value={formData.description}
-                            onChange={handleChange}
-                            placeholder="Tell us about your consulting practice, what problem needs solving, and your ideal launch window..."
-                            className={`w-full px-4 py-3 rounded-2xl text-sm border bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 transition-all ${
-                              errors.description
-                                ? 'border-red-500'
-                                : 'border-border dark:border-border-dark focus:border-accent focus:ring-2 focus:ring-accent/20'
-                            }`}
-                          ></textarea>
-                          {errors.description && <p className="text-xs text-red-500">{errors.description}</p>}
-
-                          {/* Quick Starter Prompts */}
-                          <div className="space-y-1.5 pt-1">
-                            <span className="text-[11px] font-mono text-muted block">Quick-add context:</span>
-                            <div className="flex flex-wrap gap-1.5">
-                              {quickPrompts.map((prompt, i) => (
-                                <button
-                                  key={i}
-                                  type="button"
-                                  onClick={() =>
-                                    setFormData((prev) => ({
-                                      ...prev,
-                                      description: prev.description ? `${prev.description}\n${prompt}` : prompt
-                                    }))
-                                  }
-                                  className="text-left px-2.5 py-1 rounded-lg bg-paper dark:bg-paper-subtleDark border border-border dark:border-border-dark text-[11px] text-muted hover:text-ink dark:hover:text-white hover:border-accent/40 transition-colors"
-                                >
-                                  + {prompt.slice(0, 42)}...
-                                </button>
-                              ))}
-                            </div>
+                          <div className="space-y-1.5">
+                            <label htmlFor="email" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                              Business Email <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              id="email"
+                              type="email"
+                              name="email"
+                              value={formData.email}
+                              onChange={handleChange}
+                              placeholder="you@yourbusiness.com"
+                              className={`w-full px-4 py-3 rounded-xl text-sm border bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 ${
+                                errors.email ? 'border-red-500' : 'border-border dark:border-border-dark focus:border-accent'
+                              }`}
+                            />
+                            {errors.email && <p className="text-xs text-red-500">{errors.email}</p>}
                           </div>
                         </div>
 
-                        <div className="space-y-2.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="space-y-1.5">
+                            <label htmlFor="currentWebsiteStep3" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                              Website (Optional)
+                            </label>
+                            <input
+                              id="currentWebsiteStep3"
+                              type="text"
+                              name="currentWebsite"
+                              value={formData.currentWebsite}
+                              onChange={handleChange}
+                              placeholder="https://yourbusiness.com"
+                              className="w-full px-4 py-3 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 focus:border-accent"
+                            />
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <label htmlFor="country" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
+                              Country <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              id="country"
+                              type="text"
+                              name="country"
+                              value={formData.country}
+                              onChange={handleChange}
+                              placeholder="e.g. United States, UK, Canada, Australia"
+                              className={`w-full px-4 py-3 rounded-xl text-sm border bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 ${
+                                errors.country ? 'border-red-500' : 'border-border dark:border-border-dark focus:border-accent'
+                              }`}
+                            />
+                            {errors.country && <p className="text-xs text-red-500">{errors.country}</p>}
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
                           <label className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
-                            Preferred Next Step
+                            Preferred Communication Method
                           </label>
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            {contactMethods.map((m) => {
+                            {communicationOptions.map((m) => {
                               const Icon = m.icon;
                               const isSelected = formData.contactMethod === m.id;
                               return (
@@ -653,122 +761,17 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
                                   }`}
                                 >
                                   <Icon className="w-4 h-4 shrink-0" />
-                                  <span>{m.label}</span>
+                                  <span className="text-left">{m.label}</span>
                                 </button>
                               );
                             })}
                           </div>
                         </div>
 
-                        {submitError && (
-                          <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-600 dark:text-red-400">
-                            {submitError}
-                          </div>
-                        )}
-
-                        <div className="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-                          <button
-                            type="button"
-                            onClick={() => setStep(1)}
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl border border-border dark:border-border-dark text-xs font-semibold text-ink dark:text-gray-200 hover:border-accent transition-all"
-                          >
-                            <ArrowLeft className="w-3.5 h-3.5" />
-                            <span>Back</span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={handleNextStep}
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-sm font-semibold btn-tactile-accent transition-all"
-                          >
-                            <span>Final Step: Your Details</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* STEP 3: CONTACT DETAILS & SUBMIT */}
-                    {step === 3 && (
-                      <div className="space-y-5 animate-fade-in">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div className="space-y-1.5">
-                            <label htmlFor="name" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
-                              Full Name <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                              id="name"
-                              type="text"
-                              name="name"
-                              value={formData.name}
-                              onChange={handleChange}
-                              placeholder="e.g. Sarah Jenkins"
-                              className={`w-full px-4 py-3 rounded-xl text-sm border bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 transition-all ${
-                                errors.name
-                                  ? 'border-red-500'
-                                  : 'border-border dark:border-border-dark focus:border-accent focus:ring-2 focus:ring-accent/20'
-                              }`}
-                            />
-                            {errors.name && <p className="text-xs text-red-500">{errors.name}</p>}
-                          </div>
-
-                          <div className="space-y-1.5">
-                            <label htmlFor="email" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
-                              Work Email <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                              id="email"
-                              type="email"
-                              name="email"
-                              value={formData.email}
-                              onChange={handleChange}
-                              placeholder="sarah@advisoryfirm.com"
-                              className={`w-full px-4 py-3 rounded-xl text-sm border bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 transition-all ${
-                                errors.email
-                                  ? 'border-red-500'
-                                  : 'border-border dark:border-border-dark focus:border-accent focus:ring-2 focus:ring-accent/20'
-                              }`}
-                            />
-                            {errors.email && <p className="text-xs text-red-500">{errors.email}</p>}
-                          </div>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <label htmlFor="company" className="block text-xs font-mono font-bold uppercase tracking-wider text-ink dark:text-white">
-                            Company or Website URL (Optional)
-                          </label>
-                          <input
-                            id="company"
-                            type="text"
-                            name="company"
-                            value={formData.company}
-                            onChange={handleChange}
-                            placeholder="e.g. Jenkins Operations Advisory (https://...)"
-                            className="w-full px-4 py-3 rounded-xl text-sm border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-ink dark:text-white placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all"
-                          />
-                        </div>
-
-                        {/* Compact Review Strip */}
-                        <div className="p-3.5 rounded-2xl bg-paper dark:bg-paper-subtleDark border border-border dark:border-border-dark flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <div className="space-y-0.5">
-                            <span className="text-[10px] font-mono uppercase text-muted block">Selected Scope</span>
-                            <span className="font-bold text-ink dark:text-white">{formData.service}</span>
-                            <span className="text-muted"> • {formData.budget}</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => setStep(1)}
-                            className="text-xs font-semibold text-accent hover:underline"
-                          >
-                            Change
-                          </button>
-                        </div>
-
-                        {/* Privacy Notice */}
                         <div className="flex items-start gap-2 text-[11px] text-muted dark:text-muted-dark leading-normal">
                           <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
                           <span>
-                            We store only the information needed to respond to your inquiry and never share your details. Read our{' '}
+                            We store only the details needed to review and respond to your inquiry. Read our{' '}
                             <button
                               type="button"
                               onClick={onOpenPrivacy}
@@ -789,7 +792,7 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
                           <button
                             type="button"
                             onClick={() => setStep(2)}
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-xl border border-border dark:border-border-dark text-xs font-semibold text-ink dark:text-gray-200 hover:border-accent transition-all"
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-xl border border-border dark:border-border-dark text-xs font-semibold text-ink dark:text-gray-200 hover:border-accent"
                           >
                             <ArrowLeft className="w-3.5 h-3.5" />
                             <span>Back</span>
@@ -802,10 +805,10 @@ export default function ContactSection({ prepopulatedData, onOpenPrivacy }) {
                           >
                             <span className="absolute inset-0 w-1/2 h-full bg-white/20 skew-x-12 -translate-x-full group-hover:animate-shimmer pointer-events-none"></span>
                             {submitting ? (
-                              <span>Sending Project Brief...</span>
+                              <span>Sending Inquiry...</span>
                             ) : (
                               <>
-                                <span>Send Project Brief</span>
+                                <span>Send Project Inquiry</span>
                                 <Send className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                               </>
                             )}

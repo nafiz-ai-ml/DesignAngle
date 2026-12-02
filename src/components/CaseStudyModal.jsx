@@ -24,12 +24,11 @@ export default function CaseStudyModal({ project, onClose, onOpenContact }) {
 
   if (!project) return null;
 
-  const screenshots = project.screenshots && project.screenshots.length > 0 ? project.screenshots : [project.image];
+  const screenshots = project.screenshots && project.screenshots.length > 0 ? project.screenshots : [];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm overflow-y-auto animate-fade-in">
       <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-border dark:border-border-dark bg-paper-card dark:bg-paper-cardDark p-5 sm:p-9 shadow-2xl space-y-7 my-auto">
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
@@ -45,8 +44,14 @@ export default function CaseStudyModal({ project, onClose, onOpenContact }) {
             <span className="px-3 py-1 rounded-full bg-accent/10 dark:bg-accent/20 text-accent dark:text-accent-dark text-xs font-bold uppercase tracking-wider font-mono">
               {project.category}
             </span>
-            <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-              {project.badge}
+            <span
+              className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                project.isConcept
+                  ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                  : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              }`}
+            >
+              {project.projectType}
             </span>
             {project.liveUrl && (
               <a
@@ -70,62 +75,63 @@ export default function CaseStudyModal({ project, onClose, onOpenContact }) {
           </p>
         </div>
 
-        {/* Interactive Screenshot Gallery */}
-        <div className="space-y-3">
-          <div className="relative rounded-2xl overflow-hidden border border-border dark:border-border-dark bg-paper-subtle dark:bg-paper-subtleDark">
-            <img
-              src={screenshots[activeImgIdx]}
-              alt={`${project.title} screenshot ${activeImgIdx + 1}`}
-              className="w-full max-h-[420px] object-contain mx-auto bg-white dark:bg-ink-deep"
-            />
+        {/* Interactive Screenshot Gallery (only when screenshots exist) */}
+        {screenshots.length > 0 && (
+          <div className="space-y-3">
+            <div className="relative rounded-2xl overflow-hidden border border-border dark:border-border-dark bg-paper-subtle dark:bg-paper-subtleDark">
+              <img
+                src={screenshots[activeImgIdx]}
+                alt={`${project.title} screenshot ${activeImgIdx + 1}`}
+                className="w-full max-h-[420px] object-contain mx-auto bg-white dark:bg-ink-deep"
+              />
+
+              {screenshots.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveImgIdx((activeImgIdx - 1 + screenshots.length) % screenshots.length)}
+                    aria-label="Previous screenshot"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-paper-card/90 dark:bg-paper-cardDark/90 border border-border dark:border-border-dark shadow-md hover:border-accent"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveImgIdx((activeImgIdx + 1) % screenshots.length)}
+                    aria-label="Next screenshot"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-paper-card/90 dark:bg-paper-cardDark/90 border border-border dark:border-border-dark shadow-md hover:border-accent"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
+            </div>
 
             {screenshots.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setActiveImgIdx((activeImgIdx - 1 + screenshots.length) % screenshots.length)}
-                  aria-label="Previous screenshot"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-paper-card/90 dark:bg-paper-cardDark/90 border border-border dark:border-border-dark shadow-md hover:border-accent"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveImgIdx((activeImgIdx + 1) % screenshots.length)}
-                  aria-label="Next screenshot"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-paper-card/90 dark:bg-paper-cardDark/90 border border-border dark:border-border-dark shadow-md hover:border-accent"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </>
+              <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                {screenshots.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActiveImgIdx(idx)}
+                    className={`w-20 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                      activeImgIdx === idx
+                        ? 'border-accent ring-2 ring-accent/25'
+                        : 'border-border dark:border-border-dark opacity-65 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={src} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
             )}
           </div>
-
-          {/* Thumbnail Strip */}
-          {screenshots.length > 1 && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {screenshots.map((src, idx) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setActiveImgIdx(idx)}
-                  className={`w-20 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
-                    activeImgIdx === idx
-                      ? 'border-accent ring-2 ring-accent/25'
-                      : 'border-border dark:border-border-dark opacity-65 hover:opacity-100'
-                  }`}
-                >
-                  <img src={src} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        )}
 
         {/* Metadata Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-paper dark:bg-paper-subtleDark border border-border dark:border-border-dark text-xs">
           <div>
-            <span className="text-muted block">Client / Context</span>
+            <span className="text-muted block">Context</span>
             <span className="font-semibold text-ink dark:text-gray-100">{project.client}</span>
           </div>
           <div>
@@ -137,23 +143,9 @@ export default function CaseStudyModal({ project, onClose, onOpenContact }) {
             <span className="font-semibold text-ink dark:text-gray-100">{project.role}</span>
           </div>
           <div>
-            <span className="text-muted block">Type</span>
-            <span className="font-semibold text-accent dark:text-accent-dark">{project.conceptLabel}</span>
+            <span className="text-muted block">Classification</span>
+            <span className="font-semibold text-accent dark:text-accent-dark">{project.projectType}</span>
           </div>
-        </div>
-
-        {/* Key Highlights */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {project.metrics.map((m, idx) => (
-            <div key={idx} className="p-3.5 rounded-xl border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-center space-y-1">
-              <p className="text-lg sm:text-xl font-extrabold text-ink dark:text-white font-heading">
-                {m.value}
-              </p>
-              <p className="text-[11px] text-muted dark:text-muted-dark font-medium">
-                {m.label}
-              </p>
-            </div>
-          ))}
         </div>
 
         {/* Challenge & Solution */}
@@ -169,7 +161,7 @@ export default function CaseStudyModal({ project, onClose, onOpenContact }) {
 
           <div className="space-y-2">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-accent dark:text-accent-dark">
-              Solution &amp; Engineering
+              Solution &amp; Approach
             </h3>
             <p className="text-sm text-muted dark:text-muted-dark leading-relaxed">
               {project.solution}
@@ -195,7 +187,7 @@ export default function CaseStudyModal({ project, onClose, onOpenContact }) {
         {/* Tech Stack */}
         <div className="space-y-2">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-muted block">
-            Technology Stack
+            Technologies
           </span>
           <div className="flex flex-wrap gap-2">
             {project.techStack.map((tech) => (
@@ -209,16 +201,16 @@ export default function CaseStudyModal({ project, onClose, onOpenContact }) {
           </div>
         </div>
 
-        {/* Disclosure Note */}
+        {/* Honest Disclosure */}
         <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2.5">
           <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
-          <p>{project.disclaimer}</p>
+          <p>{project.disclosure}</p>
         </div>
 
         {/* Bottom CTA */}
         <div className="pt-4 border-t border-border dark:border-border-dark flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted dark:text-muted-dark">
-            Want a similar website or web app built for your business?
+            Need a website built with this level of care?
           </p>
           <div className="flex items-center gap-3">
             {project.liveUrl && (

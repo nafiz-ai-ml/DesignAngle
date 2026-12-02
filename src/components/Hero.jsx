@@ -5,50 +5,50 @@ import { techStackData } from '../data/techStackData';
 export default function Hero({ onOpenContact }) {
   const fanCards = [
     {
-      title: 'RoktoFinder',
-      tag: 'Live Platform',
-      metric: 'Blood Donor App',
-      bg: 'from-rose-950 to-red-900 text-white',
+      title: 'Plumbing',
+      tag: 'Local Service',
+      metric: 'Calls & Quotes',
+      bg: 'from-sky-50 to-indigo-100/80 dark:from-sky-950/60 dark:to-indigo-950/40 text-ink dark:text-white',
       rotate: 'lg:-rotate-6 lg:translate-y-4',
-      href: '#work',
+      href: '#industries',
     },
     {
-      title: 'Rankup',
-      tag: 'SaaS Product',
-      metric: '7-Day Leaderboard',
-      bg: 'from-slate-900 to-indigo-950 text-white',
+      title: 'Construction',
+      tag: 'Contractors',
+      metric: 'Project Portfolios',
+      bg: 'from-amber-50 to-orange-100/80 dark:from-amber-950/60 dark:to-orange-950/40 text-ink dark:text-white',
       rotate: 'lg:-rotate-3 lg:translate-y-1',
-      href: '#work',
+      href: '#industries',
     },
     {
-      title: 'Custom Web Apps',
-      tag: 'Next.js & Node',
-      metric: 'Portals & SaaS',
+      title: 'DesignAngle',
+      tag: 'US • UK • CA • AU',
+      metric: 'Founder-Led Agency',
       bg: 'from-accent to-indigo-700 text-white',
       rotate: 'lg:rotate-0 lg:-translate-y-2 z-10',
       href: '#services',
     },
     {
-      title: 'AirConditionerBuyer',
-      tag: 'WordPress RTL',
-      metric: 'Saudi Arabia',
+      title: 'Restaurants',
+      tag: 'Hospitality',
+      metric: 'Menus & Bookings',
       bg: 'from-emerald-50 to-teal-100/80 dark:from-emerald-950/60 dark:to-teal-950/40 text-ink dark:text-white',
       rotate: 'lg:rotate-3 lg:translate-y-1',
-      href: '#work',
+      href: '#industries',
     },
     {
-      title: 'Care & Redesign',
-      tag: 'Maintenance',
-      metric: '24/7 Monitored',
+      title: 'Tourism',
+      tag: 'Tour Operators',
+      metric: 'Packages & Trips',
       bg: 'from-zinc-900 to-zinc-800 text-white',
       rotate: 'lg:rotate-6 lg:translate-y-4',
-      href: '#services',
+      href: '#industries',
     },
   ];
 
   return (
     <section className="relative pt-24 pb-14 sm:pt-28 md:pt-36 md:pb-24 overflow-hidden bg-paper dark:bg-paper-dark transition-colors duration-300">
-      {/* Subtle Pastel / Ambient Background Wash */}
+      {/* Subtle Ambient Background Wash */}
       <div className="absolute top-0 left-1/4 w-[420px] sm:w-[520px] h-[360px] sm:h-[420px] bg-accent/10 dark:bg-accent/15 rounded-full blur-[120px] pointer-events-none -z-0" />
       <div className="absolute top-20 right-1/4 w-[360px] sm:w-[460px] h-[320px] sm:h-[380px] bg-emerald-400/10 dark:bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none -z-0" />
 
@@ -97,31 +97,31 @@ export default function Hero({ onOpenContact }) {
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border dark:border-border-dark bg-paper-card/90 dark:bg-paper-cardDark/90 shadow-subtle text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-muted dark:text-muted-dark mb-5 sm:mb-6">
             <span className="text-accent">&gt;</span>
-            <span>Web Design &amp; Development Agency</span>
+            <span>International Web Design Agency</span>
             <span className="text-accent">&lt;</span>
           </div>
 
           <div className="relative w-full">
             <div className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 border border-emerald-300/70 dark:border-emerald-700/60 text-emerald-900 dark:text-emerald-200 text-xs font-semibold shadow-sm -rotate-3 absolute -left-8 lg:-left-16 top-2 animate-float">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>All Industries Welcome</span>
+              <span>US • UK • CA • AU</span>
             </div>
 
             <div className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper-card dark:bg-paper-cardDark border border-border dark:border-border-dark text-ink dark:text-gray-200 text-xs font-semibold shadow-tactile rotate-3 absolute -right-6 lg:-right-14 bottom-2 animate-float-reverse">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-              <span>WCAG AA • 0.8s LCP</span>
+              <span>From $400 • 1-Yr Domain &amp; Hosting</span>
             </div>
 
-            <h1 className="text-[36px] sm:text-5xl lg:text-[64px] font-extrabold tracking-[-0.03em] text-ink dark:text-white font-heading leading-[1.08] text-balance">
-              Websites &amp; web apps built to grow your{' '}
+            <h1 className="text-[34px] sm:text-5xl lg:text-[60px] font-extrabold tracking-[-0.03em] text-ink dark:text-white font-heading leading-[1.08] text-balance">
+              Websites That Help Your Business Get Found, Earn Trust &amp;{' '}
               <span className="font-serif italic font-normal text-accent dark:text-accent-dark text-[1.12em]">
-                business
+                Grow.
               </span>
             </h1>
           </div>
 
-          <p className="mt-4 sm:mt-5 text-sm sm:text-lg text-muted dark:text-muted-dark leading-relaxed max-w-xl text-balance px-1">
-            DesignAngle partners with startups, e-commerce brands, agencies, and businesses across all industries for WordPress web design, custom web applications, redesigns, and ongoing maintenance.
+          <p className="mt-4 sm:mt-5 text-sm sm:text-lg text-muted dark:text-muted-dark leading-relaxed max-w-2xl text-balance px-1">
+            DesignAngle helps businesses build professional websites, modernize their digital presence, improve AI search visibility, and keep their websites secure and up to date.
           </p>
 
           <div className="relative mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto px-2 sm:px-0">
@@ -146,30 +146,30 @@ export default function Hero({ onOpenContact }) {
               className="relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-sm sm:text-base font-semibold btn-tactile-accent transition-all duration-200 group"
             >
               <span className="absolute inset-0 w-1/2 h-full bg-white/20 skew-x-12 -translate-x-full group-hover:animate-shimmer pointer-events-none"></span>
-              <span>Discuss your project</span>
+              <span>Discuss Your Project</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>
 
             <a
-              href="#services"
+              href="#work"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-ink hover:bg-ink-light dark:bg-paper-card dark:hover:bg-gray-100 text-white dark:text-ink text-sm sm:text-base font-semibold btn-tactile transition-all duration-200"
             >
-              <span>Explore services</span>
+              <span>Explore Our Work</span>
             </a>
           </div>
 
-          {/* Core Technology Stack Strip */}
+          {/* Core Technology & Capabilities Strip */}
           <div className="mt-10 sm:mt-12 w-full max-w-3xl">
             <div className="flex items-center gap-3 justify-center mb-4">
               <div className="h-px flex-1 bg-border dark:bg-border-dark"></div>
               <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.15em] text-muted dark:text-muted-dark">
-                Engineered With Proven Technology
+                Modern Web Technologies &amp; Reliable Delivery
               </span>
               <div className="h-px flex-1 bg-border dark:bg-border-dark"></div>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {techStackData.map((tech) => (
+              {techStackData.slice(0, 5).map((tech) => (
                 <div
                   key={tech.id}
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-paper-card/90 dark:bg-paper-cardDark/90 border border-border/80 dark:border-border-dark shadow-subtle hover:border-accent/40 transition-all"
@@ -189,7 +189,7 @@ export default function Hero({ onOpenContact }) {
           </div>
         </div>
 
-        {/* Fanned 5-Card Interactive Showcase */}
+        {/* Fanned 5-Card Industry & Focus Showcase */}
         <div className="mt-12 sm:mt-16">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 max-w-5xl mx-auto">
             {fanCards.map((card, idx) => (
@@ -229,7 +229,7 @@ export default function Hero({ onOpenContact }) {
               <path d="M12 19V5M12 5L7 10M12 5L17 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <a href="#work" className="font-serif italic text-lg text-ink/80 dark:text-gray-300 hover:text-accent transition-colors">
-              Explore what we build
+              Explore our work
             </a>
           </div>
         </div>

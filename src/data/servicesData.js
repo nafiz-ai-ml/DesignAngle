@@ -1,170 +1,170 @@
 export const servicesData = [
   {
-    id: 'website-design',
-    tag: 'UI/UX & Brand',
-    title: 'Website Design',
-    headline: 'Bespoke, conversion-focused website design tailored to your brand and audience.',
-    description: 'We craft clean, high-trust visual interfaces and user journeys for businesses across every industry—from SaaS startups and e-commerce brands to local service leaders and corporate firms.',
-    whoIsItFor: 'Businesses launching a new brand, product, or digital presence that want a distinct, modern look instead of a generic template.',
+    id: 'website-design-development',
+    slug: 'website-design-development',
+    route: '/services/website-design-development',
+    isPrimary: true,
+    tag: 'Primary Service',
+    title: 'Website Design & Development',
+    shortTitle: 'Design & Development',
+    headline: 'Professional, responsive, conversion-focused business websites built around your goals.',
+    description:
+      'We design and develop clear, trustworthy websites tailored to your brand and industry. Whether delivered on WordPress and Elementor for easy team editing or custom-built where appropriate, every site is structured to help your business get found and earn trust.',
+    whoIsItFor:
+      'Plumbing companies, construction contractors, restaurants, tour operators, and growing businesses that need a credible, mobile-ready website built to turn visitors into inquiries.',
+    platformsNote:
+      'WordPress and Elementor are our primary delivery platforms for business websites, giving you full control over pages and updates. Custom development is used when project requirements genuinely call for it.',
     problemsSolved: [
-      'Generic, forgettable visual identity that fails to differentiate your brand',
-      'Confusing navigation where visitors cannot find key offers or pricing',
-      'Low mobile usability and cramped layouts on smartphones',
-      'Weak call-to-action hierarchy that leaves traffic unconverted'
+      'Outdated or generic websites that fail to build trust with new customers',
+      'Confusing navigation where visitors cannot quickly find services, menus, or contact routes',
+      'Broken or cramped layouts on smartphones where most local customers browse',
+      'Missing or unreliable inquiry forms and click-to-call pathways'
     ],
     deliverables: [
-      'Information architecture, sitemap, and wireframe planning',
-      'Custom responsive UI/UX design for desktop, tablet, and mobile',
-      'Consistent typography, color tokens, and reusable component system',
-      'Conversion-led landing page layouts and clear CTA flows',
-      'Accessibility contrast and semantic heading structure checks',
-      'Design handover and implementation-ready style guide'
+      'Website strategy and discovery',
+      'Sitemap and information architecture',
+      'Custom UI/UX design',
+      'Responsive desktop, tablet, and mobile layouts',
+      'WordPress and Elementor development (or custom build when appropriate)',
+      'Focused landing pages',
+      'Contact and quote request forms',
+      'Booking integration where scoped',
+      'Basic technical and on-page SEO setup',
+      'Performance optimization',
+      'Cross-device testing',
+      'Website launch and handover walkthrough'
     ],
-    notIncluded: 'Ongoing monthly content publishing or paid ad management unless separately arranged.',
-    timeline: '2–4 weeks depending on page count',
+    notIncluded:
+      'Domain registration, hosting fees, paid third-party plugin licenses, and full copywriting unless explicitly scoped.',
+    timeline: '2–6 weeks depending on page count and content readiness',
+    startingPrice: 'From $400 (1-Yr Domain & Hosting Included)',
     techIcons: [
-      { src: '/logo_icon/visual-studio-code.svg', name: 'UI System', invert: false },
-      { src: '/logo_icon/javascript.svg', name: 'Interactive', invert: false }
-    ]
-  },
-  {
-    id: 'website-development',
-    tag: 'Full-Stack Web',
-    title: 'Website Development',
-    headline: 'Fast, scalable, and cleanly engineered websites built for real-world performance.',
-    description: 'We turn designs into production-ready websites using modern frontend and backend technologies—optimized for Core Web Vitals, SEO structure, security, and smooth integrations.',
-    whoIsItFor: 'Companies, startups, and growing organizations that need reliable, fast-loading websites with custom functionality, APIs, or CMS flexibility.',
-    problemsSolved: [
-      'Slow page speeds and bloated code hurting Google rankings and conversions',
-      'Broken responsive states across browsers and mobile viewports',
-      'Disconnected contact forms, booking tools, and CRM pipelines',
-      'Fragile setups that break whenever content is updated'
-    ],
-    deliverables: [
-      'Clean semantic HTML/CSS/JavaScript or React / Next.js build',
-      'CMS integration or headless content setup for easy updates',
-      'Form validation, spam protection, and authenticated email delivery',
-      'Technical SEO setup (meta tags, Open Graph, XML sitemap, schema)',
-      'Core Web Vitals and image optimization (WebP/AVIF)',
-      '40-point cross-device QA and production deployment'
-    ],
-    notIncluded: 'Third-party hosting or domain registration fees.',
-    timeline: '3–6 weeks depending on scope',
-    techIcons: [
-      { src: '/logo_icon/nextdotjs.svg', name: 'Next.js', invert: true },
+      { src: '/logo_icon/icons8-wordpress-94.png', name: 'WordPress', invert: false },
       { src: '/logo_icon/javascript.svg', name: 'JavaScript', invert: false }
     ]
   },
   {
-    id: 'wordpress-web-design',
-    tag: 'CMS & WooCommerce',
-    title: 'WordPress Web Design',
-    headline: 'Flexible, easy-to-manage WordPress & Elementor websites built without bloat.',
-    description: 'We plan, design, and configure conversion-focused WordPress websites using Elementor and carefully vetted plugins—giving your team full control over pages, blogs, and products.',
-    whoIsItFor: 'Businesses, agencies, e-commerce stores, and service providers who want the flexibility of WordPress with a refined, custom agency finish.',
-    problemsSolved: [
-      'Clunky pre-made themes full of unused scripts and slow load times',
-      'Difficult backend layouts that require a developer for every text edit',
-      'Plugin conflicts, security gaps, and poor mobile formatting',
-      'Unoptimized checkout or lead-capture forms'
-    ],
-    deliverables: [
-      'Lightweight WordPress setup and clean Elementor Global Site Settings',
-      'Custom responsive page templates (Home, Services, Portfolio, Contact)',
-      'WooCommerce or booking/lead-capture plugin integration',
-      'On-page SEO configuration and caching/performance setup',
-      'Security hardening, automated backup setup, and SSL verification',
-      'Video walkthrough so your team can edit content effortlessly'
-    ],
-    notIncluded: 'Bespoke proprietary PHP plugin engineering unless separately scoped.',
-    timeline: '2–5 weeks depending on page count',
-    techIcons: [
-      { src: '/logo_icon/icons8-wordpress-94.png', name: 'WordPress', invert: false },
-      { src: '/logo_icon/javascript.svg', name: 'JS', invert: false }
-    ]
-  },
-  {
-    id: 'custom-web-application',
-    tag: 'Portals & SaaS',
-    title: 'Custom Web Application',
-    headline: 'Purpose-built web apps, client portals, and dashboards tailored to your workflow.',
-    description: 'When off-the-shelf software or standard CMS plugins cannot handle your business logic, we engineer secure, scalable web applications with React, Next.js, Node.js, and modern databases.',
-    whoIsItFor: 'Growing businesses, SaaS founders, and operational teams needing custom client portals, booking engines, internal dashboards, or interactive tools.',
-    problemsSolved: [
-      'Manual spreadsheets and scattered emails slowing down operations',
-      'Off-the-shelf SaaS tools charging high per-seat fees without fitting your workflow',
-      'Lack of real-time dashboards or self-service portals for your customers',
-      'Data silos between your website, database, and external APIs'
-    ],
-    deliverables: [
-      'Technical discovery, scope specification, and database architecture',
-      'Role-based authentication and secure user access control',
-      'Interactive React / Next.js frontend and Node.js API endpoints',
-      'Client portals, intake workflows, or custom KPI dashboards',
-      'Server-side input validation and third-party API integrations',
-      'Production cloud deployment, documentation, and handover'
-    ],
-    notIncluded: 'Third-party cloud database or API subscription costs.',
-    timeline: '5–10 weeks scoped through discovery',
-    techIcons: [
-      { src: '/logo_icon/nextdotjs.svg', name: 'Next.js', invert: true },
-      { src: '/logo_icon/nodejs.svg', name: 'Node.js', invert: false }
-    ]
-  },
-  {
     id: 'website-redesign',
-    tag: 'Modernize & Convert',
+    slug: 'website-redesign',
+    route: '/services/website-redesign',
+    isPrimary: false,
+    tag: 'Specialist Service',
     title: 'Website Redesign',
-    headline: 'Transform your outdated website into a modern, high-converting digital asset.',
-    description: 'We audit your existing site to uncover why visitors leave, then rebuild the messaging hierarchy, visual design, mobile UX, and speed—preserving your existing SEO equity.',
-    whoIsItFor: 'Established businesses whose current website looks dated, loads slowly, or no longer reflects the quality of their products and services.',
+    shortTitle: 'Website Redesign',
+    headline: 'Transform outdated, poorly structured, or underperforming websites into modern digital experiences.',
+    description:
+      'If your current website looks dated, loads slowly, or frustrates mobile visitors, we audit what is holding it back and rebuild the visual design, navigation, and technical foundation while protecting your existing URL structure.',
+    whoIsItFor:
+      'Established businesses whose current website no longer reflects the quality of their work or fails to convert visitors into calls and inquiries.',
+    platformsNote:
+      'We evaluate your existing setup first and recommend the cleanest upgrade path—refreshing on WordPress/Elementor or migrating cleanly without unnecessary complexity.',
     problemsSolved: [
-      'High bounce rates caused by dated aesthetics and cluttered layouts',
-      'Poor mobile experience frustrating over half of your visitors',
-      'Outdated messaging that no longer matches your current offers',
-      'Slow Core Web Vitals hurting both user trust and search visibility'
+      'Dated visual design that creates doubt before a prospect ever contacts you',
+      'Cluttered menus and buried service or booking information',
+      'Poor mobile responsiveness and slow page loading',
+      'Disorganized URLs or missing redirects during site updates'
     ],
     deliverables: [
-      'Full UX, speed, and conversion audit of your current website',
-      'Restructured navigation and outcome-focused page hierarchy',
-      'Modern visual refresh with dark/light or brand-aligned design tokens',
-      'URL mapping and 301 redirect plan to protect existing SEO rankings',
-      'Updated lead forms, CRM hooks, and analytics tracking',
-      'Zero-downtime staging build and smooth production cutover'
+      'Existing website audit',
+      'UX and design assessment',
+      'Visual redesign aligned with your brand',
+      'Mobile responsiveness improvements',
+      'Navigation and content structure improvements',
+      'Performance improvements',
+      'Technical SEO checks',
+      'URL structure review',
+      '301 redirects where required',
+      'Cross-browser testing',
+      'Controlled website launch'
     ],
-    notIncluded: 'Rewriting large multi-hundred-page legacy archives unless scoped.',
+    notIncluded:
+      'Rewriting large multi-hundred-page legacy archives or third-party ad campaigns unless separately scoped.',
     timeline: '3–5 weeks depending on site size',
+    startingPrice: 'From $350 (1-Yr Domain & Hosting Included)',
     techIcons: [
       { src: '/logo_icon/icons8-wordpress-94.png', name: 'WordPress', invert: false },
-      { src: '/logo_icon/nextdotjs.svg', name: 'Next.js', invert: true }
+      { src: '/logo_icon/visual-studio-code.svg', name: 'UI Audit', invert: false }
+    ]
+  },
+  {
+    id: 'ai-visibility',
+    slug: 'ai-visibility',
+    route: '/services/ai-visibility',
+    isPrimary: false,
+    tag: 'Specialist Service (GEO)',
+    title: 'AI Visibility (GEO)',
+    shortTitle: 'AI Visibility (GEO)',
+    headline: 'Improve how your brand, services, and information are discovered and understood in AI-powered search.',
+    description:
+      'Generative Engine Optimization (GEO) focuses on making your business website structurally clear, crawlable, and entity-consistent so modern AI-powered search and answer experiences can accurately interpret who you are and what you offer.',
+    whoIsItFor:
+      'Businesses that want clean technical structure, consistent brand and service information, and Schema.org markup so search engines and AI answer systems can parse their site reliably.',
+    platformsNote:
+      'Important transparency: AI search visibility depends on external platforms, their systems, available sources, and changing algorithms. We never promise guaranteed rankings, citations, or mentions in ChatGPT, Gemini, Perplexity, or other AI platforms.',
+    problemsSolved: [
+      'Inconsistent business, service, and location details across key pages',
+      'Important service information trapped in images or unstructured layouts',
+      'Missing or incomplete Schema.org structured data',
+      'Technical crawlability or semantic heading issues that obscure page meaning'
+    ],
+    deliverables: [
+      'AI visibility baseline assessment',
+      'Website content and structure audit',
+      'Entity and brand information consistency review',
+      'Structured data / Schema.org implementation where appropriate',
+      'Technical accessibility and crawlability review',
+      'Content clarity and topical coverage improvements',
+      'Relevant business information optimization',
+      'Ongoing monitoring and reporting where agreed'
+    ],
+    notIncluded:
+      'Guaranteed recommendations, rankings, or citations in ChatGPT, Gemini, Perplexity, or third-party AI platforms.',
+    timeline: '1–3 weeks for audits & optimization; monthly options available',
+    startingPrice: 'Audits from $150',
+    techIcons: [
+      { src: '/logo_icon/nextdotjs.svg', name: 'Structured Web', invert: true },
+      { src: '/logo_icon/claude.svg', name: 'GEO Review', invert: false }
     ]
   },
   {
     id: 'website-maintenance',
-    tag: 'Care & Security',
-    title: 'Website Maintenance',
-    headline: 'Proactive updates, daily backups, security monitoring, and ongoing support.',
-    description: 'Keep your website fast, secure, and error-free year-round. We handle core/plugin updates, staging tests, uptime monitoring, and quick design or content adjustments.',
-    whoIsItFor: 'Business owners and teams who want peace of mind knowing a dedicated technical partner keeps their website healthy and protected.',
+    slug: 'website-maintenance',
+    route: '/services/website-maintenance',
+    isPrimary: false,
+    tag: 'Ongoing Care',
+    title: 'Website Maintenance & Security',
+    shortTitle: 'Maintenance & Security',
+    headline: 'Keep your business website updated, backed up, monitored, and technically maintained.',
+    description:
+      'Websites need consistent care after launch. Our maintenance plans handle scheduled WordPress core, theme, and plugin updates, regular backups, security checks, and minor content updates within clear business-hour support limits.',
+    whoIsItFor:
+      'Business owners who want a reliable technical partner to keep their website healthy, backed up, and up to date without managing updates themselves.',
+    platformsNote:
+      'Support is provided within stated business hours with defined monitoring frequency, backup retention, and included monthly maintenance hours—no exaggerated 24/7 human support claims.',
     problemsSolved: [
-      'Sites breaking unexpectedly after automatic WordPress or plugin updates',
-      'Security vulnerabilities, malware risks, and contact form spam',
-      'Gradual speed degradation as unoptimized images and scripts pile up',
-      'No reliable developer on call for quick edits or emergencies'
+      'Broken layouts or plugin conflicts from unmonitored automatic updates',
+      'Outdated WordPress core, themes, and plugins creating security risks',
+      'Contact forms silently failing without anyone noticing',
+      'Lack of tested backups when something goes wrong'
     ],
     deliverables: [
-      'Weekly managed WordPress core, theme, and plugin updates',
-      'Daily automated off-site cloud backups with tested restoration',
-      '24/7 uptime monitoring and immediate incident response',
-      'Monthly speed, broken-link, and form-delivery verification checks',
-      'Security hardening and spam protection tuning',
-      'Dedicated monthly support hours for content or layout updates'
+      'WordPress core, theme, and plugin updates',
+      'Regular off-site backups according to plan retention',
+      'Security checks and hardening',
+      'Automated uptime monitoring',
+      'Form functionality checks',
+      'Basic technical troubleshooting',
+      'Minor content updates within agreed monthly limits',
+      'Recovery assistance according to the selected plan',
+      'Monthly maintenance reports where included'
     ],
-    notIncluded: 'Full website rebuilds or major new web application modules.',
-    timeline: 'Ongoing monthly care plan',
+    notIncluded:
+      'Full website redesigns, net-new custom features beyond monthly limits, or third-party hosting fees.',
+    timeline: 'Ongoing monthly plans',
+    startingPrice: 'From $99/month',
     techIcons: [
-      { src: '/logo_icon/visual-studio-code.svg', name: 'QA & Care', invert: false },
-      { src: '/logo_icon/icons8-wordpress-94.png', name: 'WordPress', invert: false }
+      { src: '/logo_icon/icons8-wordpress-94.png', name: 'WordPress', invert: false },
+      { src: '/logo_icon/visual-studio-code.svg', name: 'Checks', invert: false }
     ]
   }
 ];

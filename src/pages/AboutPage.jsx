@@ -4,7 +4,7 @@ import ApproachSection from '../components/ApproachSection';
 import WhyHumanAgencySection from '../components/WhyHumanAgencySection';
 import { ArrowLeft } from 'lucide-react';
 
-export default function AboutPage({ onNavigate, onOpenContact }) {
+export default function AboutPage({ onNavigate }) {
   return (
     <div className="pt-24 sm:pt-28 bg-paper dark:bg-paper-dark min-h-screen transition-colors duration-300">
       <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 pt-4">
@@ -24,13 +24,13 @@ export default function AboutPage({ onNavigate, onOpenContact }) {
             <span className="text-accent">&lt;</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-ink dark:text-white font-heading">
-            Problem-first digital craft for{' '}
+            A founder-led agency focused on{' '}
             <span className="font-serif italic font-normal text-accent dark:text-accent-dark text-[1.1em]">
-              consultants.
+              business websites.
             </span>
           </h1>
           <p className="text-base sm:text-lg text-muted dark:text-muted-dark leading-relaxed">
-            DesignAngle exists to give independent advisors and boutique firms a clear, credible digital foundation—without enterprise agency bloat.
+            DesignAngle helps plumbing, construction, restaurant, tourism, and other service businesses build clear, trustworthy websites with transparent pricing and asynchronous communication.
           </p>
         </div>
       </div>

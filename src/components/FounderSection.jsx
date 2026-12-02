@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export default function FounderSection({ onOpenContact }) {
   return (
-    <section id="about" className="py-20 md:py-28 border-t border-border dark:border-border-dark bg-paper dark:bg-paper-dark transition-colors duration-300">
+    <section id="about" className="py-16 sm:py-20 md:py-28 border-t border-border dark:border-border-dark bg-paper dark:bg-paper-dark transition-colors duration-300">
       <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
         <div className="studio-card p-7 sm:p-12 lg:p-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -12,7 +12,7 @@ export default function FounderSection({ onOpenContact }) {
               <div className="relative rounded-3xl overflow-hidden border border-border dark:border-border-dark shadow-tactile bg-gradient-to-br from-accent to-indigo-700 w-64 h-72 sm:w-72 sm:h-80 group">
                 <img
                   src="/assets/nafiz.png"
-                  alt="Nafiz — Founder & Lead Solutions Architect at DesignAngle"
+                  alt="Nafiz — Founder of DesignAngle"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   width="288"
                   height="320"
@@ -31,12 +31,12 @@ export default function FounderSection({ onOpenContact }) {
                   Nafiz
                 </h3>
                 <p className="text-xs font-mono font-semibold text-accent dark:text-accent-dark uppercase tracking-wider">
-                  Founder &amp; Lead Solutions Architect
+                  Founder — DesignAngle
                 </p>
               </div>
             </div>
 
-            {/* Right: Philosophy */}
+            {/* Right: Philosophy & Communication */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-border dark:border-border-dark bg-paper dark:bg-paper-subtleDark text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-muted dark:text-muted-dark">
                 <span className="text-accent">&gt;</span>
@@ -45,26 +45,26 @@ export default function FounderSection({ onOpenContact }) {
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-white font-heading leading-tight">
-                No bloated layers. Work directly with the{' '}
+                A focused, founder-led agency built on{' '}
                 <span className="font-serif italic font-normal text-accent dark:text-accent-dark text-[1.1em]">
-                  builder.
+                  clarity.
                 </span>
               </h2>
 
-              <blockquote className="border-l-2 border-accent pl-4 text-base sm:text-lg italic text-ink/90 dark:text-gray-200 leading-relaxed">
-                “Most agencies treat websites like decorative brochures. We build websites like business assets—engineered for positioning clarity, client qualification, and zero operational drag.”
-              </blockquote>
+              <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
+                DesignAngle is a founder-led digital agency focused on helping plumbing, construction, restaurant, tourism, and other service businesses build clear, reliable websites. You collaborate directly with Nafiz from discovery to launch—without layers of account managers.
+              </p>
 
               <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
-                DesignAngle partners with independent consultants and small professional-service firms (1–10 people). We don't pretend to be a 50-person enterprise agency—instead, you get senior-level thinking, honest scope boundaries, and direct communication from discovery to launch.
+                We serve clients across the United States, United Kingdom, Canada, Australia, and other international markets using structured asynchronous communication—clear written updates, recorded screen walkthroughs, and scheduled calls when helpful.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 {[
-                  { title: 'Pragmatic Tech', desc: 'WordPress when it fits; React only when required.' },
-                  { title: 'Strict Integrity', desc: 'Zero fabricated logos, metrics, or testimonials.' },
-                  { title: 'Async Clarity', desc: 'Clear Loom walkthroughs & prompt updates.' },
-                  { title: 'Outcome-Led', desc: 'Every section answers why a prospect should trust you.' },
+                  { title: 'Async-Friendly Updates', desc: 'Written milestones & recorded screen walkthroughs.' },
+                  { title: 'Transparent Pricing', desc: 'Starting prices & clear scope before work begins.' },
+                  { title: 'Practical Tech', desc: 'WordPress & Elementor or custom builds when needed.' },
+                  { title: 'Strict Integrity', desc: 'No fake client logos, metrics, or guaranteed rankings.' },
                 ].map((item) => (
                   <div
                     key={item.title}

@@ -100,7 +100,7 @@ export default function Footer({ onNavigate }) {
             </button>
 
             <p className="text-sm text-muted dark:text-muted-dark max-w-sm leading-relaxed">
-              DesignAngle helps consultants and professional-service businesses create clearer websites, better client experiences, and practical digital workflows.
+              DesignAngle helps plumbing, construction, restaurant, tourism, and other service businesses build clear, trustworthy websites and maintain them reliably.
             </p>
 
             {/* Modern Tactile Social Dock with Official Brand Logos & Floating Tooltips */}
@@ -141,13 +141,23 @@ export default function Footer({ onNavigate }) {
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('about')} className="hover:text-accent transition-colors">
-                  About Us
+                <button type="button" onClick={() => onNavigate('services')} className="hover:text-accent transition-colors">
+                  Services
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('pricing')} className="hover:text-accent transition-colors">
+                  Pricing
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('projects')} className="hover:text-accent transition-colors">
                   Projects
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('about')} className="hover:text-accent transition-colors">
+                  About
                 </button>
               </li>
               <li>
@@ -165,23 +175,23 @@ export default function Footer({ onNavigate }) {
             </h4>
             <ul className="space-y-2 text-sm text-muted dark:text-muted-dark">
               <li>
-                <button type="button" onClick={() => onNavigate('services')} className="hover:text-accent transition-colors text-left">
+                <button type="button" onClick={() => onNavigate('service-website-design-development')} className="hover:text-accent transition-colors text-left">
                   Website Design &amp; Development
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('services')} className="hover:text-accent transition-colors text-left">
-                  WordPress Web Design
+                <button type="button" onClick={() => onNavigate('service-website-redesign')} className="hover:text-accent transition-colors text-left">
+                  Website Redesign
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('services')} className="hover:text-accent transition-colors text-left">
-                  Custom Web Application
+                <button type="button" onClick={() => onNavigate('service-ai-visibility')} className="hover:text-accent transition-colors text-left">
+                  AI Visibility (GEO)
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('services')} className="hover:text-accent transition-colors text-left">
-                  Website Redesign &amp; Maintenance
+                <button type="button" onClick={() => onNavigate('service-website-maintenance')} className="hover:text-accent transition-colors text-left">
+                  Website Maintenance &amp; Security
                 </button>
               </li>
             </ul>

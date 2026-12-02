@@ -4,13 +4,14 @@ import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import Reveal from './components/Reveal';
 import Hero from './components/Hero';
+import IndustriesSection from './components/IndustriesSection';
+import ServicesSection from './components/ServicesSection';
 import ProblemSection from './components/ProblemSection';
 import WhyHumanAgencySection from './components/WhyHumanAgencySection';
-import ServicesSection from './components/ServicesSection';
 import PortfolioSection from './components/PortfolioSection';
 import ApproachSection from './components/ApproachSection';
 import FounderSection from './components/FounderSection';
-import ProjectEstimator from './components/ProjectEstimator';
+import PricingIntroSection from './components/PricingIntroSection';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -18,6 +19,8 @@ import CaseStudyModal from './components/CaseStudyModal';
 import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ServicesPage from './pages/ServicesPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import PricingPage from './pages/PricingPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 import { ArrowUp } from 'lucide-react';
@@ -25,6 +28,11 @@ import { ArrowUp } from 'lucide-react';
 const PATH_TO_PAGE = {
   '/': 'home',
   '/services': 'services',
+  '/services/website-design-development': 'service-website-design-development',
+  '/services/website-redesign': 'service-website-redesign',
+  '/services/ai-visibility': 'service-ai-visibility',
+  '/services/website-maintenance': 'service-website-maintenance',
+  '/pricing': 'pricing',
   '/about': 'about',
   '/projects': 'projects',
   '/work': 'projects',
@@ -38,6 +46,11 @@ const PATH_TO_PAGE = {
 const PAGE_TO_PATH = {
   home: '/',
   services: '/services',
+  'service-website-design-development': '/services/website-design-development',
+  'service-website-redesign': '/services/website-redesign',
+  'service-ai-visibility': '/services/ai-visibility',
+  'service-website-maintenance': '/services/website-maintenance',
+  pricing: '/pricing',
   about: '/about',
   projects: '/projects',
   contact: '/contact',
@@ -45,6 +58,75 @@ const PAGE_TO_PATH = {
   terms: '/terms',
   'cookie-policy': '/cookie-policy',
   disclaimer: '/disclaimer',
+};
+
+const PAGE_META = {
+  home: {
+    title: 'DesignAngle — Websites That Help Your Business Get Found, Earn Trust & Grow',
+    description:
+      'DesignAngle helps plumbing, construction, restaurant, and tourism businesses build professional websites, modernize their digital presence, improve AI search visibility, and keep their websites secure and up to date.',
+  },
+  services: {
+    title: 'Services — DesignAngle Web Design & Development Agency',
+    description:
+      'Explore Website Design & Development, Website Redesign, AI Visibility (GEO), and Website Maintenance & Security services from DesignAngle.',
+  },
+  'service-website-design-development': {
+    title: 'Website Design & Development — DesignAngle',
+    description:
+      'Professional, responsive, conversion-focused business websites built on WordPress & Elementor or custom stacks, starting at $400 USD with 1-year domain & hosting included.',
+  },
+  'service-website-redesign': {
+    title: 'Website Redesign — DesignAngle',
+    description:
+      'Modernize outdated or underperforming business websites with improved UX, mobile responsiveness, and performance, starting at $350 USD with 1-year domain & hosting included.',
+  },
+  'service-ai-visibility': {
+    title: 'AI Visibility (GEO) — DesignAngle',
+    description:
+      'Improve how your business website is crawled, structured, and understood across modern AI-powered search experiences with Schema.org and entity clarity.',
+  },
+  'service-website-maintenance': {
+    title: 'Website Maintenance & Security — DesignAngle',
+    description:
+      'Keep your business website updated, backed up, monitored, and technically maintained with predictable monthly care plans starting at $99/month.',
+  },
+  pricing: {
+    title: 'Pricing & Packages — DesignAngle',
+    description:
+      'Transparent starting prices in USD for Website Design & Development, Website Redesign, AI Visibility (GEO), and Website Maintenance & Security.',
+  },
+  projects: {
+    title: 'Projects & Case Studies — DesignAngle',
+    description:
+      'Browse client websites, independent software platforms, and industry concept demos by DesignAngle.',
+  },
+  about: {
+    title: 'About — DesignAngle',
+    description:
+      'Learn about DesignAngle, a founder-led digital agency serving businesses in the US, UK, Canada, Australia, and worldwide.',
+  },
+  contact: {
+    title: 'Discuss Your Project — Contact DesignAngle',
+    description:
+      'Submit your project scope and inquiry to DesignAngle. We review every inquiry personally.',
+  },
+  'privacy-policy': {
+    title: 'Privacy Policy — DesignAngle',
+    description: 'Privacy Policy explaining how DesignAngle collects and handles inquiry data.',
+  },
+  terms: {
+    title: 'Terms & Conditions — DesignAngle',
+    description: 'Terms and Conditions governing DesignAngle website design and maintenance services.',
+  },
+  'cookie-policy': {
+    title: 'Cookie & Analytics Policy — DesignAngle',
+    description: 'How DesignAngle uses essential browser storage and privacy-conscious analytics.',
+  },
+  disclaimer: {
+    title: 'Disclaimer & Concept Work Notice — DesignAngle',
+    description: 'Transparency disclosures regarding concept demos, pricing estimates, and SEO/AI visibility.',
+  },
 };
 
 export default function App() {
@@ -57,7 +139,7 @@ export default function App() {
   });
 
   const [selectedProject, setSelectedProject] = useState(null);
-  const [estimatorData, setEstimatorData] = useState(null);
+  const [contactPrefill, setContactPrefill] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const lenisRef = useRef(null);
 
@@ -99,6 +181,21 @@ export default function App() {
       lenisRef.current.start();
     }
   }, [selectedProject]);
+
+  // Dynamic Per-Route SEO Title, Description & Canonical URL
+  useEffect(() => {
+    const meta = PAGE_META[currentPage] || PAGE_META.home;
+    document.title = meta.title;
+
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) descTag.setAttribute('content', meta.description);
+
+    const canonicalTag = document.querySelector('link[rel="canonical"]');
+    const path = PAGE_TO_PATH[currentPage] || '/';
+    if (canonicalTag) {
+      canonicalTag.setAttribute('href', `https://design-angles.vercel.app${path}`);
+    }
+  }, [currentPage]);
 
   useEffect(() => {
     const handleScroll = () => setShowScrollTop(window.scrollY > 400);
@@ -157,6 +254,11 @@ export default function App() {
     navigateTo('contact');
   };
 
+  const handleSelectIndustryForContact = (industryName) => {
+    setContactPrefill({ industry: industryName });
+    handleOpenContact();
+  };
+
   const scrollToTop = () => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { duration: 1.2 });
@@ -165,44 +267,40 @@ export default function App() {
     }
   };
 
-  const handleApplyEstimate = (data) => {
-    setEstimatorData(data);
-  };
-
   const isLegalPage = ['privacy-policy', 'terms', 'cookie-policy', 'disclaimer'].includes(currentPage);
+  const isServiceDetailPage = currentPage.startsWith('service-');
 
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink dark:bg-paper-dark dark:text-gray-100 transition-colors duration-200 selection:bg-accent/20 selection:text-accent">
-      {/* Top Reading / Scroll Progress Bar */}
       <ScrollProgress />
-
-      {/* Global Floating Pill Navbar */}
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
-      {/* Main Content Area */}
       <main className="flex-1">
         {currentPage === 'home' && (
           <>
+            {/* 1. Hero + 2. Technologies Strip */}
             <Hero onOpenContact={handleOpenContact} />
+            {/* 3. Industries We Serve */}
+            <Reveal><IndustriesSection onSelectIndustryForContact={handleSelectIndustryForContact} /></Reveal>
+            {/* 4. Main Services Overview */}
+            <Reveal><ServicesSection onOpenContact={handleOpenContact} onNavigate={navigateTo} /></Reveal>
+            {/* 5. Why Choose DesignAngle (Bento + Beyond AI) */}
             <Reveal><ProblemSection onOpenContact={handleOpenContact} /></Reveal>
             <Reveal><WhyHumanAgencySection onOpenContact={handleOpenContact} /></Reveal>
-            <Reveal>
-              <ServicesSection
-                onSelectServiceForEstimator={(serviceName) => {
-                  setEstimatorData({ service: serviceName });
-                }}
-                onOpenContact={handleOpenContact}
-                onNavigate={navigateTo}
-              />
-            </Reveal>
+            {/* 6. Featured Portfolio Projects */}
             <Reveal><PortfolioSection onSelectProject={(project) => setSelectedProject(project)} /></Reveal>
+            {/* 7. Our Process */}
             <Reveal><ApproachSection onOpenContact={handleOpenContact} /></Reveal>
+            {/* 8. About the Founder */}
             <Reveal><FounderSection onOpenContact={handleOpenContact} /></Reveal>
-            <Reveal><ProjectEstimator onApplyEstimate={handleApplyEstimate} /></Reveal>
+            {/* 9. Pricing Introduction */}
+            <Reveal><PricingIntroSection onNavigate={navigateTo} /></Reveal>
+            {/* 10. FAQ */}
             <FaqSection onOpenContact={handleOpenContact} />
+            {/* 11. Final CTA & Inquiry Form */}
             <Reveal>
               <ContactSection
-                prepopulatedData={estimatorData}
+                prepopulatedData={contactPrefill}
                 onOpenPrivacy={() => navigateTo('privacy-policy')}
               />
             </Reveal>
@@ -212,30 +310,41 @@ export default function App() {
         {currentPage === 'services' && (
           <ServicesPage
             onNavigate={navigateTo}
-            onSelectServiceForEstimator={(serviceName) => {
-              setEstimatorData({ service: serviceName });
-            }}
-            onApplyEstimate={handleApplyEstimate}
             onOpenContact={handleOpenContact}
+            onSelectIndustryForContact={handleSelectIndustryForContact}
+          />
+        )}
+
+        {isServiceDetailPage && (
+          <ServiceDetailPage
+            serviceSlug={currentPage.replace('service-', '')}
+            onNavigate={navigateTo}
+            onSelectPackage={(pkgData) => setContactPrefill(pkgData)}
+          />
+        )}
+
+        {currentPage === 'pricing' && (
+          <PricingPage
+            onNavigate={navigateTo}
+            onSelectPackage={(pkgData) => setContactPrefill(pkgData)}
           />
         )}
 
         {currentPage === 'about' && (
-          <AboutPage onNavigate={navigateTo} onOpenContact={handleOpenContact} />
+          <AboutPage onNavigate={navigateTo} />
         )}
 
         {currentPage === 'projects' && (
           <ProjectsPage
             onNavigate={navigateTo}
             onSelectProject={(project) => setSelectedProject(project)}
-            onApplyEstimate={handleApplyEstimate}
           />
         )}
 
         {currentPage === 'contact' && (
           <ContactPage
             onNavigate={navigateTo}
-            prepopulatedData={estimatorData}
+            prepopulatedData={contactPrefill}
             onOpenPrivacy={() => navigateTo('privacy-policy')}
           />
         )}
@@ -245,17 +354,14 @@ export default function App() {
         )}
       </main>
 
-      {/* Global Footer with Modern Custom Social Icons & Page Links */}
-      <Footer onNavigate={navigateTo} onOpenContact={handleOpenContact} />
+      <Footer onNavigate={navigateTo} />
 
-      {/* Case Study Deep-Dive Modal */}
       <CaseStudyModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onOpenContact={handleOpenContact}
       />
 
-      {/* Scroll to top floating button (Desktop) */}
       {showScrollTop && (
         <button
           type="button"

@@ -225,11 +225,11 @@ export default function ProblemSection({ onOpenContact }) {
             </h3>
 
             <div className="space-y-1.5 font-mono text-[11px] sm:text-sm tracking-[0.12em] sm:tracking-[0.16em] uppercase">
-              <p className="text-muted/45 dark:text-gray-600">SaaS, Startups &amp; E-Commerce</p>
+              <p className="text-muted/45 dark:text-gray-600">Plumbing • Construction</p>
               <p className="text-accent dark:text-accent-dark font-bold text-xs sm:text-base">
-                • B2B, Agencies &amp; Growing Brands •
+                • US • UK • Canada • Australia •
               </p>
-              <p className="text-muted/45 dark:text-gray-600">Healthcare, Real Estate &amp; Education</p>
+              <p className="text-muted/45 dark:text-gray-600">Restaurants • Tourism • Other Industries</p>
             </div>
           </div>
 
