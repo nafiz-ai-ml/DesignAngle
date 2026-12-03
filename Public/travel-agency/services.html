@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Services — Solstice Voyages</title>
+  <meta name="description" content="Explore our full suite of curated travel services, luxury destination packages, private aviation, honeymoons, and corporate retreats." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-pill" aria-label="Solstice Voyages Home">
+        <span class="brand-logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M5.64 5.64l2.12 2.12M18.36 5.64l-2.12 2.12M3 14h18M6 14a6 6 0 0 1 12 0M7 18h10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">Solstice</span>
+      </a>
+      <nav class="nav-pills" aria-label="Main navigation">
+        <a href="index.html" class="nav-pill">Home</a>
+        <a href="services.html" class="nav-pill is-active">Services</a>
+        <a href="about.html" class="nav-pill">About</a>
+        <a href="gallery.html" class="nav-pill">Gallery</a>
+        <a href="blog.html" class="nav-pill">Blog</a>
+        <a href="contact.html" class="nav-pill">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="booking.html" class="btn btn--dark header-cta-desktop">
+          Book Now
+          <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+        </a>
+        <button class="mobile-menu-btn" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__header">
+        <a href="index.html" class="brand-pill" style="box-shadow: none; padding-left: 0;">
+          <span class="brand-logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M5.64 5.64l2.12 2.12M18.36 5.64l-2.12 2.12M3 14h18M6 14a6 6 0 0 1 12 0M7 18h10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-name">Solstice Voyages</span>
+        </a>
+        <button class="mobile-drawer__close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="mobile-drawer__links">
+        <a href="index.html" class="mobile-drawer__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Home</span></a>
+        <a href="services.html" class="mobile-drawer__link is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span>Travel Services</span></a>
+        <a href="about.html" class="mobile-drawer__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg><span>About Us</span></a>
+        <a href="gallery.html" class="mobile-drawer__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg><span>Gallery</span></a>
+        <a href="blog.html" class="mobile-drawer__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Travel Blog</span></a>
+        <a href="contact.html" class="mobile-drawer__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Contact Us</span></a>
+      </div>
+      <a href="booking.html" class="btn btn--dark" style="margin-top: auto; justify-content: space-between;">Book a Trip <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <div class="page-hero__box" data-reveal>
+      <img src="assets/images/hero-ocean-resort.jpg" alt="Luxury infinity pool resort" class="page-hero__bg" />
+      <div class="page-hero__content">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Services</span></div>
+        <h1 class="page-hero__title">Curated <span class="serif-italic">Travel Services</span> &amp; Destinations</h1>
+        <p class="page-hero__desc">Click any travel service below to explore the full destination breakdown, day-by-day itinerary, and what is included.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destination-Specific Travel Services -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header-row" data-reveal>
+        <div>
+          <span class="eyebrow">Signature Service Packages</span>
+          <h2 class="section-heading">Where We <span class="serif-italic">Take You</span></h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="travel-card" data-reveal>
+          <div class="travel-card__media">
+            <img src="assets/images/coastal-sanctuary.jpg" alt="Amalfi cliffside limestone villa" />
+            <span class="travel-card__badge">Coastal Luxury</span>
+          </div>
+          <div class="travel-card__body">
+            <div class="travel-card__meta"><span>Amalfi &amp; Capri, Italy</span><span>7 Days</span></div>
+            <h3 class="travel-card__title">Mediterranean Cliffside Villa Service</h3>
+            <p class="travel-card__desc">Private Riva yacht charters, cliffside limestone suites, and Michelin-starred coastal dining.</p>
+            <div class="travel-card__footer">
+              <div class="travel-card__price">$3,450 <span>/ guest</span></div>
+              <a href="service-details.html?service=amalfi" class="btn btn--dark">View Details <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="travel-card" data-reveal data-delay="80">
+          <div class="travel-card__media">
+            <img src="assets/images/eco-mountain-lodge.jpg" alt="Nordic lake timber eco lodge" />
+            <span class="travel-card__badge">Alpine Eco</span>
+          </div>
+          <div class="travel-card__body">
+            <div class="travel-card__meta"><span>Lofoten Fjords, Norway</span><span>6 Days</span></div>
+            <h3 class="travel-card__title">Nordic Fjord &amp; Aurora Eco-Lodge Service</h3>
+            <p class="travel-card__desc">Lakeside A-frame sanctuaries, guided glacier treks, and private cedar sauna rituals.</p>
+            <div class="travel-card__footer">
+              <div class="travel-card__price">$2,890 <span>/ guest</span></div>
+              <a href="service-details.html?service=nordic" class="btn btn--dark">View Details <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="travel-card" data-reveal data-delay="160">
+          <div class="travel-card__media">
+            <img src="assets/images/hero-ocean-resort.jpg" alt="Maldives infinity pool sanctuary" />
+            <span class="travel-card__badge">Island Sanctuary</span>
+          </div>
+          <div class="travel-card__body">
+            <div class="travel-card__meta"><span>Baa Atoll, Maldives</span><span>8 Days</span></div>
+            <h3 class="travel-card__title">Azure Atoll Overwater Sanctuary Service</h3>
+            <p class="travel-card__desc">Private seaplane arrivals, marine biologist snorkeling tours, and sunset sandbank dining.</p>
+            <div class="travel-card__footer">
+              <div class="travel-card__price">$4,200 <span>/ guest</span></div>
+              <a href="service-details.html?service=maldives" class="btn btn--dark">View Details <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="travel-card" data-reveal>
+          <div class="travel-card__media">
+            <img src="assets/images/kyoto-ryokan.jpg" alt="Kyoto autumn ryokan pavilion" />
+            <span class="travel-card__badge">Cultural Heritage</span>
+          </div>
+          <div class="travel-card__body">
+            <div class="travel-card__meta"><span>Kyoto &amp; Nara, Japan</span><span>9 Days</span></div>
+            <h3 class="travel-card__title">Kyoto Autumn Ryokan &amp; Cultural Service</h3>
+            <p class="travel-card__desc">Private temple garden access, kaiseki dining, and private cedarwood onsen suites.</p>
+            <div class="travel-card__footer">
+              <div class="travel-card__price">$4,650 <span>/ guest</span></div>
+              <a href="service-details.html?service=kyoto" class="btn btn--dark">View Details <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="travel-card" data-reveal data-delay="80">
+          <div class="travel-card__media">
+            <img src="assets/images/morocco-desert.jpg" alt="Sahara Morocco luxury desert camp" />
+            <span class="travel-card__badge">Desert Glamping</span>
+          </div>
+          <div class="travel-card__body">
+            <div class="travel-card__meta"><span>Marrakech &amp; Erg Chebbi</span><span>7 Days</span></div>
+            <h3 class="travel-card__title">Sahara Starlight Dune Sanctuary Service</h3>
+            <p class="travel-card__desc">Private riad buyouts, Atlas 4x4 crossings, and lantern-lit desert pavilions.</p>
+            <div class="travel-card__footer">
+              <div class="travel-card__price">$2,950 <span>/ guest</span></div>
+              <a href="service-details.html?service=sahara" class="btn btn--dark">View Details <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="travel-card" data-reveal data-delay="160">
+          <div class="travel-card__media">
+            <img src="assets/images/swiss-alps.jpg" alt="Swiss Alps luxury chalet terrace" />
+            <span class="travel-card__badge">Alpine Rail</span>
+          </div>
+          <div class="travel-card__body">
+            <div class="travel-card__meta"><span>Zermatt &amp; Engadin</span><span>6 Days</span></div>
+            <h3 class="travel-card__title">Swiss Alpine Chalet &amp; Glacier Service</h3>
+            <p class="travel-card__desc">First-class panoramic rail journeys, private mountain chalets, and alpine spa retreats.</p>
+            <div class="travel-card__footer">
+              <div class="travel-card__price">$3,890 <span>/ guest</span></div>
+              <a href="service-details.html?service=swiss" class="btn btn--dark">View Details <span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concierge Capabilities -->
+  <section class="section section--compact">
+    <div class="container">
+      <div class="section-header-row" data-reveal>
+        <div>
+          <span class="eyebrow">Concierge Capabilities</span>
+          <h2 class="section-heading">End-to-End <span class="serif-italic">Support</span></h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="service-card" data-reveal>
+          <div class="service-card__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg></div>
+          <h3>Bespoke Itinerary Design</h3>
+          <p>Custom day-by-day travel planning tailored to your rhythm, culinary tastes, and cultural curiosities.</p>
+          <ul class="service-card__list">
+            <li>Private regional historians &amp; guides</li>
+            <li>Michelin &amp; local table reservations</li>
+          </ul>
+        </div>
+        <div class="service-card" data-reveal data-delay="80">
+          <div class="service-card__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.3.8c-.2.5.1 1 .6 1.2L11 12l-3 3-3-.5-1.5 1.5 4 1.5 1.5 4 1.5-1.5-.5-3 3-3 3.1 7c.2.5.7.8 1.2.6l.8-.3c.5-.2.8-.6.7-1.1z"></path></svg></div>
+          <h3>Private Aviation &amp; Transfers</h3>
+          <p>Door-to-door luxury mobility including business/first-class ticketing, helicopter hops, and chauffeur fleets.</p>
+          <ul class="service-card__list">
+            <li>VIP tarmac &amp; fast-track immigration</li>
+            <li>Seaplane &amp; private yacht charters</li>
+          </ul>
+        </div>
+        <div class="service-card" data-reveal data-delay="160">
+          <div class="service-card__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+          <h3>Visa, Insurance &amp; 24/7 Care</h3>
+          <p>Comprehensive travel protection, entry documentation guidance, and round-the-clock emergency assistance.</p>
+          <ul class="service-card__list">
+            <li>24/7 direct WhatsApp concierge line</li>
+            <li>Embassy &amp; visa paperwork support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-box">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-pill" style="margin-bottom: 1rem;">
+            <span class="brand-logo-mark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v3M5.64 5.64l2.12 2.12M18.36 5.64l-2.12 2.12M3 14h18M6 14a6 6 0 0 1 12 0M7 18h10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-name">Solstice Voyages</span>
+          </a>
+          <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; max-width: 32ch;">
+            Crafting timeless luxury escapes, eco-sanctuaries, and bespoke cultural expeditions across the globe.
+          </p>
+          <div class="social-links" aria-label="Social Media Links">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+            <a href="https://wa.me/18005550199" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4.01.57.01.18 0 .43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.48.12.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="social-link" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="gallery.html">Travel Gallery</a>
+            <a href="blog.html">Travel Blog</a>
+            <a href="testimonials.html">Testimonials</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="services.html">All Travel Services</a>
+            <a href="service-details.html?service=amalfi">Mediterranean Villas</a>
+            <a href="service-details.html?service=nordic">Nordic Eco-Lodges</a>
+            <a href="service-details.html?service=kyoto">Kyoto Cultural Tours</a>
+            <a href="booking.html">Book a Trip</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="contact.html">Contact Us</a>
+            <a href="mailto:hello@solsticevoyages.com">hello@solsticevoyages.com</a>
+            <a href="tel:+18005550199">+1 (800) 555-0199</a>
+            <span style="color: rgba(255,255,255,0.65); font-size: 0.9rem;">420 Madison Ave, Suite 900, New York</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Solstice Voyages. All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

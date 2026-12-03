@@ -3,7 +3,36 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/travel-agency",
+      "destination": "/travel-agency/",
+      "permanent": false
+    },
+    {
+      "source": "/plumbing",
+      "destination": "/plumbing/",
+      "permanent": false
+    },
+    {
+      "source": "/restaurant",
+      "destination": "/restaurant/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/travel-agency/",
+      "destination": "/travel-agency/index.html"
+    },
+    {
+      "source": "/plumbing/",
+      "destination": "/plumbing/index.html"
+    },
+    {
+      "source": "/restaurant/",
+      "destination": "/restaurant/index.html"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

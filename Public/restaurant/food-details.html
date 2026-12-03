@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dish Details | Ember &amp; Sage Kitchen &amp; Bar</title>
+  <meta name="description" content="View dish ingredients, portion options, and order online from Ember &amp; Sage.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 52px;
+      align-items: start;
+    }
+    .details-img-box {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 3;
+    }
+    .details-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ingredient-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .ingredient-chip {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-warm);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+    .portion-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .portion-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-xs);
+      font-size: 0.88rem;
+      font-weight: 500;
+      background-color: var(--bg-white);
+      transition: all var(--transition-fast);
+    }
+    .portion-btn.active {
+      border-color: var(--bg-forest);
+      background-color: var(--bg-forest);
+      color: var(--text-light);
+    }
+    @media (max-width: 960px) {
+      .details-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main style="padding-top:var(--header-height);">
+    <section class="section" style="padding-top:44px;">
+      <div class="container">
+        <nav class="breadcrumbs" style="color:var(--text-muted);margin-bottom:28px;" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <a href="menu.html">Menu</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <span class="current" id="crumbDishName">Dish Details</span>
+        </nav>
+
+        <div id="foodDetailsContainer"></div>
+      </div>
+    </section>
+
+    <section class="section section-warm" id="relatedDishesSection" style="display:none;">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Pair With</span>
+            <h2 class="section-title">Related Dishes</h2>
+          </div>
+          <a href="menu.html" class="btn btn-outline btn-sm">Full Menu</a>
+        </div>
+        <div class="food-grid" id="relatedDishesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.RESTAURANT_DATA;
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const container = document.getElementById("foodDetailsContainer");
+      const item = D.menuItems.find((m) => m.id === id);
+
+      if (!item) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i data-lucide="alert-circle"></i>
+            <h2 style="margin-bottom:10px;">Dish Not Found</h2>
+            <p style="color:var(--text-secondary);margin-bottom:22px;">
+              We couldn't find the dish you were looking for. It may be out of season or the link is incomplete.
+            </p>
+            <a href="menu.html" class="btn btn-primary">Explore Our Menu</a>
+          </div>
+        `;
+        return;
+      }
+
+      document.title = `${item.name} | Ember & Sage`;
+      document.getElementById("crumbDishName").textContent = item.name;
+
+      let selectedPortion = item.portions[0] || { label: "Standard", priceDelta: 0 };
+      let qty = 1;
+
+      function currentUnitPrice() {
+        return Math.max(1, item.price + (selectedPortion.priceDelta || 0));
+      }
+
+      container.innerHTML = `
+        <div class="details-grid">
+          <div class="details-img-box">
+            <img src="${item.image}" alt="${item.name}">
+            ${item.badge ? `<span class="food-badge">${item.badge}</span>` : ""}
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+              <span class="food-category-tag">${item.category}</span>
+              <span style="color:var(--success);font-size:0.82rem;font-weight:600;display:inline-flex;align-items:center;gap:5px;">
+                <i data-lucide="check-circle-2" style="width:15px;height:15px;"></i> ${item.available ? "Available Today" : "Sold Out"}
+              </span>
+            </div>
+
+            <h1 class="section-title" style="margin-bottom:10px;">${item.name}</h1>
+
+            <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px;font-size:0.9rem;color:var(--text-secondary);">
+              <span class="food-rating"><i data-lucide="star"></i> ${item.rating.toFixed(1)} (${item.reviews} reviews)</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><i data-lucide="clock" style="color:var(--accent-gold);width:15px;height:15px;"></i> ${item.prepTime}</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><i data-lucide="flame" style="color:var(--accent-terracotta);width:15px;height:15px;"></i> ${item.calories}</span>
+            </div>
+
+            ${
+              item.dietary && item.dietary.length
+                ? `<div class="dietary-tags-wrap" style="margin-bottom:16px;">${item.dietary
+                    .map((d) => `<span class="dietary-tag ${d === "Spicy" ? "tag-spicy" : d === "Gluten-Free" ? "tag-gf" : ""}">${d}</span>`)
+                    .join("")}</div>`
+                : ""
+            }
+
+            <div class="food-price" id="dynamicPrice" style="font-size:2.1rem;margin-bottom:18px;">
+              $${currentUnitPrice().toFixed(2)}
+            </div>
+
+            <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:24px;">
+              ${item.fullDesc}
+            </p>
+
+            <div style="margin-bottom:22px;">
+              <strong style="font-size:0.86rem;text-transform:uppercase;letter-spacing:0.08em;">Key Ingredients</strong>
+              <div class="ingredient-chips">
+                ${item.ingredients.map((ing) => `<span class="ingredient-chip">${ing}</span>`).join("")}
+              </div>
+            </div>
+
+            <div style="margin-bottom:22px;">
+              <strong style="font-size:0.86rem;text-transform:uppercase;letter-spacing:0.08em;">Select Portion</strong>
+              <div class="portion-options" id="portionOptions">
+                ${item.portions
+                  .map(
+                    (p, idx) => `
+                  <button type="button" class="portion-btn ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+                    ${p.label} ${p.priceDelta > 0 ? `(+$${p.priceDelta.toFixed(2)})` : p.priceDelta < 0 ? `(-$${Math.abs(p.priceDelta).toFixed(2)})` : ""}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:24px;">
+              <label for="specialInstructions" class="form-label">Special Instructions (Optional)</label>
+              <input type="text" id="specialInstructions" class="form-control" placeholder="e.g., Allergy notes, sauce on the side, medium-rare...">
+            </div>
+
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+              <div class="qty-control" style="height:48px;">
+                <button type="button" id="decQty" style="width:42px;height:46px;">-</button>
+                <span id="qtyDisplay" style="min-width:38px;">1</span>
+                <button type="button" id="incQty" style="width:42px;height:46px;">+</button>
+              </div>
+              <button type="button" id="addToCartDetailBtn" class="btn btn-primary btn-lg" style="flex:1;min-width:220px;">
+                <i data-lucide="shopping-bag"></i> Add to Order — <span id="btnTotal">$${currentUnitPrice().toFixed(2)}</span>
+              </button>
+            </div>
+
+            ${(() => {
+              const pairing = item.pairingId ? D.menuItems.find((m) => m.id === item.pairingId) : null;
+              if (!pairing) return "";
+              return `
+                <div class="pairing-card">
+                  <img src="${pairing.image}" alt="${pairing.name}">
+                  <div style="flex:1;">
+                    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent-gold-hover);margin-bottom:4px;display:flex;align-items:center;gap:6px;">
+                      <i data-lucide="wine" style="width:14px;height:14px;"></i> Sommelier &amp; Bar Recommends
+                    </div>
+                    <strong style="font-family:var(--font-serif);font-size:1.25rem;display:block;margin-bottom:4px;">${pairing.name}</strong>
+                    <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:10px;">${item.pairingNote}</p>
+                    <button type="button" class="btn btn-dark btn-sm" onclick="window.Cart.addItem('${pairing.id}')">
+                      <i data-lucide="plus"></i> Add Pairing ($${pairing.price.toFixed(2)})
+                    </button>
+                  </div>
+                </div>
+              `;
+            })()}
+          </div>
+        </div>
+      `;
+
+      function refreshPrice() {
+        const unit = currentUnitPrice();
+        document.getElementById("dynamicPrice").textContent = `$${unit.toFixed(2)}`;
+        document.getElementById("btnTotal").textContent = `$${(unit * qty).toFixed(2)}`;
+      }
+
+      document.querySelectorAll("#portionOptions .portion-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#portionOptions .portion-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedPortion = item.portions[Number(btn.dataset.idx)];
+          refreshPrice();
+        });
+      });
+
+      document.getElementById("decQty").addEventListener("click", () => {
+        if (qty > 1) {
+          qty--;
+          document.getElementById("qtyDisplay").textContent = qty;
+          refreshPrice();
+        }
+      });
+
+      document.getElementById("incQty").addEventListener("click", () => {
+        qty++;
+        document.getElementById("qtyDisplay").textContent = qty;
+        refreshPrice();
+      });
+
+      document.getElementById("addToCartDetailBtn").addEventListener("click", () => {
+        const notes = document.getElementById("specialInstructions").value.trim();
+        window.Cart.addItem(item.id, qty, selectedPortion.label, currentUnitPrice(), notes);
+        if (window.openCartDrawer) window.openCartDrawer();
+      });
+
+      // Related items
+      const related = D.menuItems.filter((m) => m.category === item.category && m.id !== item.id).slice(0, 3);
+      if (related.length > 0) {
+        document.getElementById("relatedDishesSection").style.display = "block";
+        document.getElementById("relatedDishesGrid").innerHTML = related.map(window.createFoodCardHTML).join("");
+        if (window.initScrollReveal) window.initScrollReveal();
+      }
+      if (window.refreshIcons) window.refreshIcons();
+    });
+  </script>
+</body>
+</html>

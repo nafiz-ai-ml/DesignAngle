@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Culinary Journal &amp; Blog | Ember &amp; Sage Kitchen &amp; Bar</title>
+  <meta name="description" content="Stories from our wood-fired kitchen, chef recipes, seasonal farm partnerships, and wine pairing guides.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="page-banner-bg">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=80" alt="Ember and Sage culinary journal">
+      </div>
+      <div class="page-banner-overlay"></div>
+      <div class="container page-banner-content">
+        <span class="section-eyebrow center">Stories &amp; Recipes</span>
+        <h1 class="page-banner-title">The Ember &amp; Sage Journal</h1>
+        <p class="page-banner-desc">Behind-the-scenes notes on live-fire cooking, sourdough craft, and seasonal harvests.</p>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <span class="current">Blog</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="featuredBlogWrap" style="margin-bottom:56px;"></div>
+
+        <div class="filter-controls">
+          <div class="filter-pills" id="blogCategoryPills"></div>
+          <div class="search-input-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="blogSearchInput" placeholder="Search articles..." aria-label="Search blog articles">
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="newsletter-box reveal">
+          <div>
+            <span class="section-eyebrow">Newsletter</span>
+            <h2 class="section-title light" style="margin-bottom:8px;">Never Miss a Seasonal Recipe</h2>
+            <p style="color:var(--text-light-muted);">Get Chef Julian's latest hearth notes and tasting invites in your inbox.</p>
+          </div>
+          <form class="newsletter-form" data-newsletter-form>
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/blog.js"></script>
+</body>
+</html>

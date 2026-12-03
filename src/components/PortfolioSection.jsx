@@ -135,7 +135,7 @@ export default function PortfolioSection({ onSelectProject }) {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-border dark:border-border-dark text-xs sm:text-sm font-semibold text-ink dark:text-gray-200 hover:border-accent hover:text-accent transition-all"
                         >
-                          <span>Visit Live Site</span>
+                          <span>{project.liveUrl.startsWith('/') ? 'Open Live Demo' : 'Visit Live Site'}</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}

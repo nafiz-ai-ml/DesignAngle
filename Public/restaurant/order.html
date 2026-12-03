@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Order &amp; Checkout | Ember &amp; Sage Kitchen &amp; Bar</title>
+  <meta name="description" content="Review your cart, apply promo codes, and place a simulated online food order for delivery or pickup at Ember &amp; Sage.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .order-panel {
+      background-color: var(--bg-white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      padding: 32px;
+      box-shadow: var(--shadow-xs);
+    }
+    .order-type-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .order-type-btn {
+      padding: 14px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-xs);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .order-type-btn.active {
+      background-color: var(--bg-forest);
+      color: var(--text-light);
+      border-color: var(--bg-forest);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+    .summary-row.total {
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+      margin-top: 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--bg-forest);
+    }
+    @media (max-width: 960px) {
+      .order-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="page-banner-bg">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=80" alt="Online food ordering at Ember and Sage">
+      </div>
+      <div class="page-banner-overlay"></div>
+      <div class="container page-banner-content">
+        <span class="section-eyebrow center">Direct Kitchen Ordering</span>
+        <h1 class="page-banner-title">Online Order &amp; Checkout</h1>
+        <p class="page-banner-desc">Fresh wood-fired dishes prepared for local delivery or curbside takeaway.</p>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <span class="current">Online Order</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="orderPageRoot"></div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const root = document.getElementById("orderPageRoot");
+      let orderType = "delivery";
+
+      function renderOrderPage() {
+        const cart = window.Cart.getCart();
+        if (cart.length === 0) {
+          root.innerHTML = `
+            <div class="empty-state">
+              <i data-lucide="shopping-bag"></i>
+              <h2 style="margin-bottom:10px;">Your Order Cart Is Empty</h2>
+              <p style="color:var(--text-secondary);max-width:460px;margin:0 auto 24px;">
+                Add wood-fired steaks, sourdough pizzas, handmade pasta, or botanical drinks from our menu to begin checkout.
+              </p>
+              <a href="menu.html" class="btn btn-primary">Explore Our Menu</a>
+            </div>
+          `;
+          return;
+        }
+
+        const totals = window.Cart.getTotals(orderType);
+
+        root.innerHTML = `
+          <div class="order-layout">
+            <div class="order-panel">
+              <h2 style="font-size:1.9rem;margin-bottom:20px;">Checkout Details</h2>
+
+              <div class="order-type-tabs">
+                <button type="button" class="order-type-btn ${orderType === "delivery" ? "active" : ""}" data-type="delivery">
+                  <i data-lucide="bike" style="width:18px;height:18px;"></i> Home Delivery
+                </button>
+                <button type="button" class="order-type-btn ${orderType === "pickup" ? "active" : ""}" data-type="pickup">
+                  <i data-lucide="store" style="width:18px;height:18px;"></i> Restaurant Pickup
+                </button>
+              </div>
+
+              <form id="checkoutForm" novalidate>
+                <h3 style="font-size:1.3rem;margin-bottom:14px;">Customer Information</h3>
+                <div class="form-grid" style="margin-bottom:24px;">
+                  <div class="form-group">
+                    <label class="form-label" for="custName">Full Name *</label>
+                    <input type="text" id="custName" class="form-control" required placeholder="Alex Morgan">
+                    <span class="form-error">Please enter your full name.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="custEmail">Email Address *</label>
+                    <input type="email" id="custEmail" class="form-control" required placeholder="alex@example.com">
+                    <span class="form-error">Please enter a valid email address.</span>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="custPhone">Phone Number *</label>
+                    <input type="tel" id="custPhone" class="form-control" required placeholder="(212) 555-0192">
+                    <span class="form-error">Please enter a contact phone number.</span>
+                  </div>
+                </div>
+
+                ${
+                  orderType === "delivery"
+                    ? `
+                  <h3 style="font-size:1.3rem;margin-bottom:14px;">Delivery Address</h3>
+                  <div class="form-grid" style="margin-bottom:24px;">
+                    <div class="form-group full">
+                      <label class="form-label" for="custAddress">Street Address *</label>
+                      <input type="text" id="custAddress" class="form-control" required placeholder="210 Mercer Street, Apt 4B">
+                      <span class="form-error">Please enter your delivery street address.</span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="custCity">City *</label>
+                      <input type="text" id="custCity" class="form-control" required value="New York">
+                      <span class="form-error">Please enter your city.</span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="custZip">Postal Code *</label>
+                      <input type="text" id="custZip" class="form-control" required placeholder="10012">
+                      <span class="form-error">Please enter your postal code.</span>
+                    </div>
+                  </div>
+                `
+                    : `
+                  <div style="padding:16px;background:var(--bg-warm);border-radius:var(--radius-xs);margin-bottom:24px;font-size:0.9rem;">
+                    <strong>Pickup Location:</strong> 148 Crosby Street, SoHo, NY 10012<br>
+                    <span style="color:var(--text-secondary);">Estimated ready time: 20–25 minutes from order confirmation.</span>
+                  </div>
+                `
+                }
+
+                <div class="form-group" style="margin-bottom:24px;">
+                  <label class="form-label" for="orderNotes">Order / Kitchen Notes (Optional)</label>
+                  <textarea id="orderNotes" class="form-control" rows="2" placeholder="Gate code, utensils, or allergy notes..."></textarea>
+                </div>
+
+                <h3 style="font-size:1.3rem;margin-bottom:14px;">Payment Method (Demo)</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+                  <label style="display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--border-medium);border-radius:var(--radius-xs);cursor:pointer;">
+                    <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+                    <span>Cash on Delivery</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--border-medium);border-radius:var(--radius-xs);cursor:pointer;">
+                    <input type="radio" name="paymentMethod" value="Pay at Restaurant">
+                    <span>Pay at Restaurant</span>
+                  </label>
+                </div>
+
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:18px;display:flex;align-items:center;gap:6px;">
+                  <i data-lucide="info" style="width:14px;height:14px;flex-shrink:0;"></i> Portfolio Demo Notice: No real payment or actual food delivery is processed.
+                </p>
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+                  Place Demo Order — $${totals.total.toFixed(2)}
+                </button>
+              </form>
+            </div>
+
+            <div class="order-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+                <h2 style="font-size:1.7rem;">Order Summary</h2>
+                <button type="button" id="clearCartBtn" style="font-size:0.82rem;color:var(--error);font-weight:600;">Clear Cart</button>
+              </div>
+
+              <div style="margin-bottom:20px;">
+                ${cart
+                  .map(
+                    (item) => `
+                  <div class="cart-drawer-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div style="flex:1;">
+                      <div style="display:flex;justify-content:space-between;gap:8px;">
+                        <strong style="font-size:0.94rem;">${item.name}</strong>
+                        <button type="button" onclick="window.Cart.removeItem('${item.key}')" style="color:var(--text-muted);display:inline-flex;" aria-label="Remove">
+                          <i data-lucide="x" style="width:16px;height:16px;"></i>
+                        </button>
+                      </div>
+                      <div style="font-size:0.78rem;color:var(--text-muted);margin:2px 0 8px;">${item.portion}</div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div class="qty-control">
+                          <button type="button" onclick="window.Cart.updateQty('${item.key}', -1)">-</button>
+                          <span>${item.qty}</span>
+                          <button type="button" onclick="window.Cart.updateQty('${item.key}', 1)">+</button>
+                        </div>
+                        <strong>$${(item.price * item.qty).toFixed(2)}</strong>
+                      </div>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <input type="text" id="promoCodeInput" class="form-control" placeholder="Promo code (e.g. EMBER15, WELCOME10)" value="${totals.coupon ? totals.coupon.code : ""}">
+                <button type="button" id="applyPromoBtn" class="btn btn-dark btn-sm">Apply</button>
+              </div>
+              ${
+                totals.coupon
+                  ? `<div style="font-size:0.8rem;color:var(--success);margin-bottom:16px;display:flex;justify-content:space-between;">
+                      <span>Applied: <strong>${totals.coupon.code}</strong> (${totals.coupon.label})</span>
+                      <button type="button" id="removePromoBtn" style="color:var(--error);text-decoration:underline;">Remove</button>
+                    </div>`
+                  : `<p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:16px;">Try <strong>WELCOME10</strong> (10% off) or <strong>EMBER15</strong> ($15 off $40+).</p>`
+              }
+
+              <div>
+                <div class="summary-row"><span>Subtotal</span><span>$${totals.subtotal.toFixed(2)}</span></div>
+                <div class="summary-row"><span>Delivery Fee</span><span>${totals.deliveryFee === 0 ? "Free" : "$" + totals.deliveryFee.toFixed(2)}</span></div>
+                ${totals.discount > 0 ? `<div class="summary-row" style="color:var(--success);"><span>Discount</span><span>-$${totals.discount.toFixed(2)}</span></div>` : ""}
+                <div class="summary-row total"><span>Grand Total</span><span>$${totals.total.toFixed(2)}</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Bind order type tabs
+        root.querySelectorAll(".order-type-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            orderType = btn.dataset.type;
+            renderOrderPage();
+          });
+        });
+
+        document.getElementById("clearCartBtn")?.addEventListener("click", () => {
+          window.Cart.clearCart();
+          window.showToast("Cart cleared.");
+        });
+
+        document.getElementById("applyPromoBtn")?.addEventListener("click", () => {
+          const code = document.getElementById("promoCodeInput").value;
+          const res = window.Cart.applyCoupon(code);
+          window.showToast(res.message, res.ok ? "success" : "error");
+        });
+
+        document.getElementById("removePromoBtn")?.addEventListener("click", () => {
+          window.Cart.removeCoupon();
+          window.showToast("Promo code removed.");
+        });
+
+        // Checkout Form Validation & Simulated Order Confirmation
+        document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const form = e.target;
+          let valid = true;
+
+          form.querySelectorAll("[required]").forEach((input) => {
+            const group = input.closest(".form-group");
+            const val = input.value.trim();
+            const isEmail = input.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) : true;
+            if (!val || !isEmail) {
+              group?.classList.add("has-error");
+              valid = false;
+            } else {
+              group?.classList.remove("has-error");
+            }
+          });
+
+          if (!valid) {
+            window.showToast("Please complete all required fields.", "error");
+            return;
+          }
+
+          const orderNumber = "ES-" + Math.floor(100000 + Math.random() * 900000);
+          const customerName = document.getElementById("custName").value.trim();
+          const customerEmail = document.getElementById("custEmail").value.trim();
+          const customerPhone = document.getElementById("custPhone").value.trim();
+          const paymentMethod = form.querySelector('input[name="paymentMethod"]:checked')?.value || "Cash on Delivery";
+
+          const orderRecord = {
+            orderNumber,
+            createdAt: new Date().toISOString(),
+            orderType,
+            customerName,
+            customerEmail,
+            customerPhone,
+            paymentMethod,
+            items: cart,
+            totals
+          };
+
+          const prevOrders = JSON.parse(localStorage.getItem("ember_sage_orders_v1") || "[]");
+          prevOrders.unshift(orderRecord);
+          localStorage.setItem("ember_sage_orders_v1", JSON.stringify(prevOrders));
+          window.Cart.clearCart();
+
+          root.innerHTML = `
+            <div class="order-panel" style="max-width:720px;margin:0 auto;text-align:center;">
+              <div style="width:68px;height:68px;margin:0 auto 18px;border-radius:50%;background:rgba(46,111,64,0.12);color:var(--success);display:flex;align-items:center;justify-content:center;">
+                <i data-lucide="check" style="width:30px;height:30px;"></i>
+              </div>
+              <span class="section-eyebrow center">Demo Order Confirmed</span>
+              <h2 class="section-title" style="margin-bottom:8px;">Thank You, ${customerName}!</h2>
+              <p style="color:var(--text-secondary);margin-bottom:26px;">
+                Your simulated order <strong>#${orderNumber}</strong> has been recorded locally for this demonstration. No real payment or delivery is processed.
+              </p>
+
+              <div style="text-align:left;background:var(--bg-cream);padding:24px;border-radius:var(--radius-sm);margin-bottom:24px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;font-size:0.9rem;">
+                  <div><strong>Order Number:</strong> ${orderNumber}</div>
+                  <div><strong>Status:</strong> <span style="color:var(--success);font-weight:600;">Confirmed (Demo)</span></div>
+                  <div><strong>Order Type:</strong> ${orderType === "delivery" ? "Home Delivery" : "Restaurant Pickup"}</div>
+                  <div><strong>Payment:</strong> ${paymentMethod}</div>
+                </div>
+                <hr style="border:none;border-top:1px solid var(--border-light);margin:14px 0;">
+                ${orderRecord.items
+                  .map(
+                    (i) => `
+                  <div style="display:flex;justify-content:space-between;font-size:0.92rem;margin-bottom:8px;">
+                    <span>${i.qty}x ${i.name} (${i.portion})</span>
+                    <strong>$${(i.price * i.qty).toFixed(2)}</strong>
+                  </div>
+                `
+                  )
+                  .join("")}
+                <hr style="border:none;border-top:1px solid var(--border-light);margin:14px 0;">
+                <div style="display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;color:var(--bg-forest);">
+                  <span>Total Amount</span>
+                  <span>$${orderRecord.totals.total.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="window.openTrackerDrawer && window.openTrackerDrawer()">
+                  <i data-lucide="clipboard-list"></i> Track Live Order
+                </button>
+                <a href="menu.html" class="btn btn-outline">Order More Dishes</a>
+                <a href="index.html" class="btn btn-outline">Return Home</a>
+              </div>
+            </div>
+          `;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.refreshIcons?.();
+        });
+      }
+
+      renderOrderPage();
+      window.refreshIcons?.();
+      document.addEventListener("cart:updated", () => {
+        if (document.getElementById("checkoutForm")) {
+          renderOrderPage();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

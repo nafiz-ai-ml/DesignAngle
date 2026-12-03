@@ -138,42 +138,47 @@ export const portfolioData = [
       'Client website delivered for a local used appliance, furniture, and scrap buyer in Saudi Arabia.'
   },
   {
-    id: 'northstar-plumbing-concept',
-    slug: 'northstar-plumbing-concept',
-    title: 'NorthStar Plumbing Co. — Local Service & Emergency Dispatch Website',
+    id: 'apexflow-plumbing-demo',
+    slug: 'apexflow-plumbing',
+    title: 'ApexFlow Plumbing — Licensed Residential & Commercial Plumbing Demo',
     category: 'Plumbing',
     projectType: 'Concept / Demo Project',
     industry: 'Plumbing',
-    badge: 'Concept Project',
-    liveUrl: null,
+    badge: 'Live Demo',
+    liveUrl: '/plumbing/',
     isConcept: true,
     conceptLabel: 'Concept Project — Independently Designed & Developed by DesignAngle',
     summary:
-      'A conversion-focused service website concept designed for residential and commercial plumbing companies needing rapid click-to-call access, clear service-area coverage, and quote request flows.',
-    client: 'Concept Demo — Plumbing Industry',
-    role: 'Information Architecture, UI/UX Design & WordPress Blueprint',
+      'A multi-page plumbing demo website built for residential and commercial plumbing companies needing emergency dispatch visibility, dedicated service pages, service-area coverage, and quote request forms.',
+    client: 'Demo Site — Plumbing Industry',
+    role: 'UI/UX Design, Multi-Page Architecture & Frontend Development',
     challenge:
-      'Homeowners dealing with leaks or water heater failures leave websites that hide phone numbers, lack clear service area lists, or load slowly on mobile data.',
+      'Homeowners dealing with leaks or water heater failures leave websites that hide contact routes, lack clear service area lists, or feel untrustworthy on mobile.',
     solution:
-      'Structured an urgent-action layout with prominent mobile click-to-call triggers, dedicated service pages (drain cleaning, water heaters, leak repair), local service-area clarity, and a fast quote request form.',
+      'Built a complete 9-page plumbing demo featuring emergency dispatch indicators, service pages, project gallery, service-area breakdowns, and quote request flows.',
     keyFeatures: [
-      'Above-the-fold click-to-call & emergency service indicator',
-      'Dedicated service pages for repairs, installations & maintenance',
-      'Clear city & neighborhood service area coverage section',
-      'Low-friction quote request form with service type selector',
-      'Schema.org LocalBusiness & Service structure'
+      '9 complete responsive pages (Home, Services, Areas, Projects, Gallery, Contact)',
+      'Clear service-area coverage & licensing presentation',
+      'Project showcase for bathroom, kitchen & commercial plumbing',
+      'Dedicated quote & contact forms'
     ],
     deliverables: [
-      'Conversion wireframe & page hierarchy',
-      'Responsive desktop & mobile UI system',
-      'Service & quote intake structure',
-      'On-page local SEO & schema blueprint'
+      'Multi-page responsive HTML, CSS & JavaScript build',
+      'Service & project gallery templates',
+      'Mobile-friendly navigation & quote intake',
+      'Hosted live at /plumbing/'
     ],
-    techStack: ['WordPress', 'Elementor', 'Schema.org', 'Responsive UI'],
-    image: null,
-    screenshots: [],
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
+    image: '/plumbing/assets/images/hero-plumber.jpg',
+    screenshots: [
+      '/plumbing/assets/images/hero-plumber.jpg',
+      '/plumbing/assets/images/project-bathroom.jpg',
+      '/plumbing/assets/images/project-kitchen.jpg',
+      '/plumbing/assets/images/project-commercial.jpg',
+      '/plumbing/assets/images/about-team.jpg'
+    ],
     disclosure:
-      'Concept Project — Independently Designed & Developed by DesignAngle. Created to demonstrate recommended structure for plumbing businesses; not a commissioned client engagement.'
+      'Concept Project — Independently Designed & Developed by DesignAngle. Built as a live industry demo for plumbing businesses; not a commissioned client engagement.'
   },
   {
     id: 'ironridge-construction-concept',
@@ -213,77 +218,86 @@ export const portfolioData = [
       'Concept Project — Independently Designed & Developed by DesignAngle. Created to demonstrate recommended structure for construction companies; not a commissioned client engagement.'
   },
   {
-    id: 'bistro-hearth-restaurant-concept',
-    slug: 'bistro-hearth-restaurant-concept',
-    title: 'Hearth & Olive — Mobile-First Restaurant & Reservation Experience',
+    id: 'ember-sage-restaurant-demo',
+    slug: 'ember-and-sage',
+    title: 'Ember & Sage — Modern Wood-Fired Kitchen & Bar Demo',
     category: 'Restaurant',
     projectType: 'Concept / Demo Project',
     industry: 'Restaurant',
-    badge: 'Concept Project',
-    liveUrl: null,
+    badge: 'Live Demo',
+    liveUrl: '/restaurant/',
     isConcept: true,
     conceptLabel: 'Concept Project — Independently Designed & Developed by DesignAngle',
     summary:
-      'An inviting, mobile-first restaurant website concept built around scannable HTML menus, clear opening hours, location directions, and direct table reservation links.',
-    client: 'Concept Demo — Restaurant Industry',
-    role: 'UI/UX Design, Mobile Menu Architecture & Hospitality UX',
+      'A 12-page hospitality and restaurant demo website featuring interactive food menus, online ordering with cart functionality, table reservations, food detail views, and a photo gallery.',
+    client: 'Demo Site — Restaurant Industry',
+    role: 'UI/UX Design, Hospitality Architecture & Frontend Development',
     challenge:
-      'Many restaurant websites force mobile visitors to pinch-and-zoom heavy PDF menus and bury opening hours or reservation buttons.',
+      'Many restaurant websites force mobile diners to pinch-and-zoom heavy PDF menus and bury opening hours, online ordering, or table reservation buttons.',
     solution:
-      'Created a fast, structured dining experience with tabbed HTML menus (Starters, Mains, Drinks), instant hours and map access, and prominent reservation and private-event inquiry routes.',
+      'Built a complete 12-page restaurant experience (Ember & Sage) with filterable HTML menus, interactive ordering cart, table reservation flow, and responsive editorial styling.',
     keyFeatures: [
-      'Fast, mobile-readable tabbed HTML menus (no clunky PDFs)',
-      'Clear opening hours, address & one-tap map directions',
-      'Prominent table reservation link integration',
-      'Private dining & catering inquiry form'
+      '12 complete pages (Home, Menu, Order, Reservation, Food Details, Gallery, Blog)',
+      'Interactive menu filtering & online order cart flow',
+      'Dedicated table reservation & contact pages',
+      'Mobile-first hospitality layout & typography'
     ],
     deliverables: [
-      'Mobile-first hospitality UI design',
-      'Structured HTML menu & dietary tag system',
-      'Reservation & private event inquiry flow',
-      'Local SEO & Restaurant Schema blueprint'
+      'Multi-page responsive HTML, CSS & JavaScript build',
+      'Interactive menu, cart & reservation modules',
+      'Mobile-friendly navigation & gallery',
+      'Hosted live at /restaurant/'
     ],
-    techStack: ['WordPress', 'Elementor', 'Schema.org', 'Mobile UX'],
-    image: null,
-    screenshots: [],
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+    screenshots: [
+      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80'
+    ],
     disclosure:
-      'Concept Project — Independently Designed & Developed by DesignAngle. Created to demonstrate recommended structure for restaurants; not a commissioned client engagement.'
+      'Concept Project — Independently Designed & Developed by DesignAngle. Built as a live industry demo for restaurants; not a commissioned client engagement.'
   },
   {
-    id: 'horizon-trails-tourism-concept',
-    slug: 'horizon-trails-tourism-concept',
-    title: 'Horizon Trails — Tour Operator & Destination Package Platform',
+    id: 'solstice-voyages-demo',
+    slug: 'solstice-voyages',
+    title: 'Solstice Voyages — Curated Travel & Tourism Agency Demo',
     category: 'Tourism',
     projectType: 'Concept / Demo Project',
     industry: 'Tourism',
-    badge: 'Concept Project',
-    liveUrl: null,
+    badge: 'Live Demo',
+    liveUrl: '/travel-agency/',
     isConcept: true,
     conceptLabel: 'Concept Project — Independently Designed & Developed by DesignAngle',
     summary:
-      'A destination-focused tour operator website concept featuring organized tour packages, day-by-day itinerary layouts, and low-friction group or custom trip booking inquiries.',
-    client: 'Concept Demo — Tourism Industry',
-    role: 'Product Architecture, Visual Design & Booking Inquiry UX',
+      'A multi-page travel agency & tour operator demo website featuring destination highlights, curated tour packages, service detail pages, visual galleries, and a dedicated booking inquiry flow.',
+    client: 'Demo Site — Tourism Industry',
+    role: 'UI/UX Design, Destination Storytelling & Frontend Development',
     challenge:
-      'Travelers comparing tour operators struggle when itineraries are unclear, pricing inclusions are hidden, or inquiry forms fail to capture group size and travel dates.',
+      'Travelers comparing tour operators struggle when itineraries are unclear, destinations lack visual appeal, or booking inquiry forms feel cluttered.',
     solution:
-      'Built an editorial destination layout with clean tour package cards, expandable day-by-day itineraries, transparent inclusions/exclusions, and a tailored trip inquiry form.',
+      'Built an 11-page travel & tourism demo featuring floating pill navigation, editorial serif typography, destination galleries, service details, and a streamlined booking page.',
     keyFeatures: [
-      'Scannable tour package cards with duration & group details',
-      'Expandable day-by-day itinerary & inclusions breakdown',
-      'Destination highlight sections with responsive visual framing',
-      'Custom tour & booking inquiry form with date and group fields'
+      '11 complete responsive pages (Home, Services, Service Details, Booking, Gallery, Blog)',
+      'Destination showcases (Swiss Alps, Kyoto, Coastal Sanctuary, Morocco)',
+      'Dedicated tour booking & contact pages',
+      'Editorial typography & mobile-first menu'
     ],
     deliverables: [
-      'Tour catalog & itinerary page architecture',
-      'Responsive destination & package UI',
-      'Booking inquiry workflow',
-      'SEO & structured tour metadata'
+      'Multi-page responsive HTML, CSS & JavaScript build',
+      'Tour package & itinerary templates',
+      'Booking & inquiry flow',
+      'Hosted live at /travel-agency/'
     ],
-    techStack: ['WordPress', 'Elementor', 'Responsive UI', 'Technical SEO'],
-    image: null,
-    screenshots: [],
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
+    image: '/travel-agency/assets/images/hero-ocean-resort.jpg',
+    screenshots: [
+      '/travel-agency/assets/images/hero-ocean-resort.jpg',
+      '/travel-agency/assets/images/swiss-alps.jpg',
+      '/travel-agency/assets/images/kyoto-ryokan.jpg',
+      '/travel-agency/assets/images/coastal-sanctuary.jpg',
+      '/travel-agency/assets/images/morocco-desert.jpg',
+      '/travel-agency/assets/images/eco-mountain-lodge.jpg'
+    ],
     disclosure:
-      'Concept Project — Independently Designed & Developed by DesignAngle. Created to demonstrate recommended structure for tourism businesses; not a commissioned client engagement.'
+      'Concept Project — Independently Designed & Developed by DesignAngle. Built as a live industry demo for travel and tourism businesses; not a commissioned client engagement.'
   }
 ];

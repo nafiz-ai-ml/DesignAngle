@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexFlow Plumbing â€” Licensed Residential &amp; Commercial Plumbing Experts</title>
+  <meta name="description" content="24/7 emergency plumbing, luxury bathroom &amp; kitchen remodeling, water heater installation, and commercial mechanical piping. Licensed, insured, and upfront pricing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-info">
+        <span class="top-bar-item"><span class="pulse-dot"></span> 24/7 Emergency Dispatch Available</span>
+        <span class="top-bar-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Serving Metro &amp; Surrounding Suburbs
+        </span>
+      </div>
+      <div class="top-bar-info">
+        <span class="top-bar-item">License #MP-48291 &bull; Fully Insured</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5L24 3Z" fill="#0B1B2B"/>
+            <path d="M24 5.5L39.8 14.7V33.3L24 42.5L8.2 33.3V14.7L24 5.5Z" stroke="#1D3D5E" stroke-width="1.5"/>
+            <path d="M16 30V21C16 17.6863 18.6863 15 22 15H31" stroke="#EA580C" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M13 30H19" stroke="#F97316" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M31 12V18" stroke="#F97316" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M28.5 23.5C28.5 23.5 33 28.2 33 31.2C33 33.6853 30.9853 35.7 28.5 35.7C26.0147 35.7 24 33.6853 24 31.2C24 28.2 28.5 23.5 28.5 23.5Z" fill="#38BDF8"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <strong>Apex<em>Flow</em></strong>
+          <small>Plumbing &amp; Mechanical</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+18005550199" class="nav-phone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (800) 555-0199
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book Service</a>
+        <button class="menu-toggle" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (No Privacy/Terms here) -->
+  <div class="mobile-backdrop"></div>
+  <aside class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none"><path d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5L24 3Z" fill="#0B1B2B"/><path d="M16 30V21C16 17.6863 18.6863 15 22 15H31" stroke="#EA580C" stroke-width="3.8" stroke-linecap="round"/><path d="M28.5 23.5C28.5 23.5 33 28.2 33 31.2C33 33.6853 30.9853 35.7 28.5 35.7C26.0147 35.7 24 33.6853 24 31.2C24 28.2 28.5 23.5 28.5 23.5Z" fill="#38BDF8"/></svg>
+        </div>
+        <div class="logo-text"><strong>Apex<em>Flow</em></strong><small>Plumbing &amp; Mechanical</small></div>
+      </a>
+      <button class="mobile-close" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+      <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>About Us</span></a>
+      <a href="services.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Services</span></a>
+      <a href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Projects</span></a>
+      <a href="gallery.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Gallery</span></a>
+      <a href="service-areas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Service Areas</span></a>
+      <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Contact Us</span></a>
+    </nav>
+    <div style="display: grid; gap: 10px; margin-top: 8px;">
+      <a href="contact.html" class="btn btn-primary">Book Service Now</a>
+      <a href="tel:+18005550199" class="btn btn-outline">Call (800) 555-0199</a>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="assets/images/hero-plumber.jpg" alt="Master plumber inspecting precision copper piping" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          45-Minute Rapid Emergency Response
+        </div>
+        <h1>Precision Plumbing Built for <span>Modern Homes</span> &amp; Businesses.</h1>
+        <p class="hero-lead">
+          From emergency leak detection and pipe repiping to luxury architectural bathroom remodels, our master-licensed engineers deliver spotless craftsmanship backed by a 5-year workmanship warranty.
+        </p>
+        <div class="hero-ctas">
+          <a href="contact.html" class="btn btn-primary">Schedule Inspection</a>
+          <a href="projects.html" class="btn btn-secondary">Explore Our Projects</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Licensed &amp; Bonded</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Upfront Flat-Rate Pricing</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>4.9/5 Verified Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Estimate Card -->
+      <div class="hero-card reveal reveal-delay-2">
+        <h3>Request a Fast Estimate</h3>
+        <p>Tell us what you needâ€”our dispatch lead responds within 15 minutes.</p>
+        <form class="form-grid js-quote-form">
+          <div class="form-group">
+            <label for="hero-name">Full Name</label>
+            <input type="text" id="hero-name" class="form-control" placeholder="e.g. Michael Carter" required />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="hero-phone">Phone Number</label>
+              <input type="tel" id="hero-phone" class="form-control" placeholder="(555) 234-5678" required />
+            </div>
+            <div class="form-group">
+              <label for="hero-service">Service Type</label>
+              <select id="hero-service" class="form-control" required>
+                <option value="">Select service...</option>
+                <option value="emergency">Emergency Leak / Burst Pipe</option>
+                <option value="water-heater">Water Heater Repair / Install</option>
+                <option value="drain">Drain &amp; Sewer Cleaning</option>
+                <option value="remodel">Bathroom / Kitchen Remodel</option>
+                <option value="commercial">Commercial Mechanical</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="hero-notes">Brief Description</label>
+            <textarea id="hero-notes" class="form-control" rows="2" placeholder="Describe the issue or project..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Get My Free Estimate</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Stats Strip -->
+  <section class="stats-strip">
+    <div class="container stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-count="2450" data-suffix="+">0</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number" data-count="15" data-suffix="+">0</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number" data-count="99.4" data-decimals="1" data-suffix="%">0</div>
+        <div class="stat-label">On-Time Arrival Rate</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number" data-count="5" data-suffix=" Yr">0</div>
+        <div class="stat-label">Workmanship Warranty</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services Section (Expanded to 6 Cards) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Our Expertise</span>
+        <h2 class="section-title">Comprehensive Plumbing &amp; Mechanical Solutions</h2>
+        <p class="section-subtitle">Equipped with thermal imaging, hydro-jetting, and commercial-grade diagnostics to solve any plumbing challenge cleanly the first time.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="service-card reveal">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>24/7 Emergency Repairs</h3>
+          <p>Rapid response for burst pipes, slab leaks, overflowing fixtures, and sudden pressure drops with zero overtime surprises.</p>
+          <a href="services.html" class="card-link">Explore Emergency Care <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <h3>Tankless Water Heaters</h3>
+          <p>High-efficiency tankless and hybrid water heater installations, descaling maintenance, and smart recirculation loops.</p>
+          <a href="services.html" class="card-link">View Water Systems <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </div>
+          <h3>Luxury Bath &amp; Kitchen Remodels</h3>
+          <p>Custom rough-in piping, rainfall shower valves, freestanding tubs, and designer fixture installations built to architectural specs.</p>
+          <a href="services.html" class="card-link">See Remodel Services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+          </div>
+          <h3>Hydro-Jetting &amp; Sewer Scopes</h3>
+          <p>4,000 PSI hydro-jet drain clearing and HD fiber-optic sewer line inspections to eliminate stubborn roots and grease buildup.</p>
+          <a href="services.html" class="card-link">Book Sewer Inspection <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/></svg>
+          </div>
+          <h3>Whole-Home Copper &amp; PEX Repiping</h3>
+          <p>Upgrade low-pressure or corroded galvanized lines with Type-L copper or Uponor PEX-A expansion manifolds in 2â€“4 days.</p>
+          <a href="services.html" class="card-link">Explore Repiping <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/></svg>
+          </div>
+          <h3>Commercial Mechanical &amp; RPZ</h3>
+          <p>Certified annual backflow testing, commercial grease traps, booster pumps, and high-capacity boiler cascade systems.</p>
+          <a href="services.html" class="card-link">Commercial Solutions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands We Install Strip -->
+  <section class="brands-strip">
+    <div class="container">
+      <p class="brands-label">Authorized Installer &amp; Partner For Leading Plumbing Brands</p>
+      <div class="brands-row">
+        <span class="brand-pill">KOHLER</span>
+        <span class="brand-pill">NAVIEN</span>
+        <span class="brand-pill">MOEN</span>
+        <span class="brand-pill">UPONOR</span>
+        <span class="brand-pill">RINNAI</span>
+        <span class="brand-pill">BRADFORD WHITE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Split Section -->
+  <section class="section section-alt">
+    <div class="container split-grid">
+      <div class="split-media reveal">
+        <img src="assets/images/about-team.jpg" alt="ApexFlow Plumbing certified technicians in front of service fleet" />
+        <div class="experience-badge">
+          <strong>15+</strong>
+          <span>Years Master<br />Craftsmanship</span>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <span class="eyebrow">Why Choose ApexFlow</span>
+        <h2 class="section-title">Spotless Workmanship. Transparent Quotes.</h2>
+        <p>We founded ApexFlow Plumbing to raise the standard of home and commercial mechanical services. Every technician arrives in a stocked mobile warehouse, wears protective shoe covers, and walks you through exact flat-rate options before any wrench turns.</p>
+        <ul class="checklist">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Background-checked, state-licensed Master &amp; Journeyman plumbers
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Digital camera sewer inspections &amp; acoustic leak pinpointing
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Upfront written pricingâ€”never billed by the hour
+          </li>
+        </ul>
+        <a href="about.html" class="btn btn-outline">Meet Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Maintenance & Care Plans -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Preventative Protection</span>
+        <h2 class="section-title">Annual Plumbing Care Memberships</h2>
+        <p class="section-subtitle">Prevent costly water damage and extend the life of your fixtures with scheduled annual inspections and priority emergency dispatch.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="pricing-card reveal">
+          <h3>Home Essential</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600);">Ideal for condos &amp; single-family homes</p>
+          <div class="price-amount">$149 <span>/ year</span></div>
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Annual 24-point plumbing inspection</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Water heater flush &amp; anode check</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>10% discount on all repairs</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width: 100%;">Join Essential</a>
+        </div>
+
+        <div class="pricing-card featured reveal reveal-delay-1">
+          <span class="pricing-badge">Most Popular</span>
+          <h3>ApexShield Pro</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-300);">Complete peace of mind &amp; priority care</p>
+          <div class="price-amount">$249 <span>/ year</span></div>
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Bi-annual inspection + sewer camera scan</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Priority 30-min emergency dispatch</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>15% discount + zero dispatch fees</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width: 100%;">Join ApexShield Pro</a>
+        </div>
+
+        <div class="pricing-card reveal reveal-delay-2">
+          <h3>Commercial Partner</h3>
+          <p style="font-size: 0.9rem; color: var(--slate-600);">Restaurants, offices &amp; multi-unit properties</p>
+          <div class="price-amount">$599 <span>/ year</span></div>
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Quarterly hydro-jet &amp; grease trap check</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Annual RPZ backflow certification included</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Dedicated commercial account lead</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width: 100%;">Request Commercial Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Interactive Issue Finder Wizard -->
+  <section class="section" id="issue-finder">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Instant Diagnosis</span>
+        <h2 class="section-title">Not Sure What Service You Need?</h2>
+        <p class="section-subtitle">Answer 3 quick questions to get an instant plumbing recommendation, safety tip, and arrival estimate.</p>
+      </div>
+
+      <div class="wizard-card reveal">
+        <div class="wizard-progress">
+          <div class="wizard-step-pill active"><span>1</span> Issue</div>
+          <div class="wizard-step-pill"><span>2</span> Location</div>
+          <div class="wizard-step-pill"><span>3</span> Urgency</div>
+          <div class="wizard-step-pill"><span>4</span> Result</div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="wizard-panel active">
+          <h3 class="wizard-question">1. What plumbing issue are you experiencing?</h3>
+          <div class="wizard-options">
+            <button type="button" class="wizard-option-btn" data-key="issue" data-value="leak">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+              <div><strong>Active Leak or Burst Pipe</strong><small>Dripping ceiling, wet wall, or low pressure</small></div>
+            </button>
+            <button type="button" class="wizard-option-btn" data-key="issue" data-value="no-hot-water">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+              <div><strong>No Hot Water / Heater Issue</strong><small>Cold shower, pilot out, or tankless error</small></div>
+            </button>
+            <button type="button" class="wizard-option-btn" data-key="issue" data-value="clog">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg></div>
+              <div><strong>Slow Drain or Sewer Backup</strong><small>Gurgling toilet, backed-up sink or tub</small></div>
+            </button>
+            <button type="button" class="wizard-option-btn" data-key="issue" data-value="remodel">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+              <div><strong>Remodel or Fixture Upgrade</strong><small>New bathroom, kitchen sink, or repipe</small></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="wizard-panel">
+          <h3 class="wizard-question">2. Where is the issue located?</h3>
+          <div class="wizard-options">
+            <button type="button" class="wizard-option-btn" data-key="location" data-value="kitchen">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+              <div><strong>Kitchen / Utility Room</strong><small>Sink, disposal, dishwasher, or laundry</small></div>
+            </button>
+            <button type="button" class="wizard-option-btn" data-key="location" data-value="bathroom">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1z"/></svg></div>
+              <div><strong>Bathroom / Master Suite</strong><small>Shower valve, tub, toilet, or vanity</small></div>
+            </button>
+            <button type="button" class="wizard-option-btn" data-key="location" data-value="basement">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/></svg></div>
+              <div><strong>Basement / Mechanical Room</strong><small>Water heater, main shutoff, or sump pump</small></div>
+            </button>
+            <button type="button" class="wizard-option-btn" data-key="location" data-value="main-line">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg></div>
+              <div><strong>Main Sewer / Whole Property</strong><small>Multiple fixtures or yard main line</small></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="wizard-panel">
+          <h3 class="wizard-question">3. How urgent is this situation?</h3>
+          <div class="wizard-options">
+            <button type="button" class="wizard-option-btn" data-key="urgency" data-value="emergency">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+              <div><strong>Immediate Emergency</strong><small>Active flooding or zero water right now</small></div>
+            </button>
+            <button type="button" class="wizard-option-btn" data-key="urgency" data-value="standard">
+              <div class="wizard-option-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg></div>
+              <div><strong>Flexible / Planned Visit</strong><small>Looking for a quote or scheduled repair</small></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4: Result -->
+        <div class="wizard-panel">
+          <div class="wizard-result-box">
+            <span class="eyebrow" style="margin-bottom: 10px;">Recommended Solution</span>
+            <h3 class="js-res-title">Acoustic Leak Detection &amp; Pipe Repair</h3>
+            <p class="js-res-desc" style="color: var(--slate-300); margin-bottom: 12px;"></p>
+            <p style="font-size: 0.9rem; color: var(--copper-400); font-weight: 600;">Estimated Arrival: <span class="js-res-eta" style="color: #fff;"></span></p>
+            <div class="wizard-tip js-res-tip"></div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="contact.html" class="btn btn-primary">Book This Service</a>
+              <a href="tel:+18005550199" class="btn btn-secondary">Call (800) 555-0199</a>
+              <button type="button" class="btn btn-secondary wizard-reset">Start Over</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-footer">
+          <button type="button" class="btn btn-outline btn-sm wizard-back" style="visibility: hidden;">&larr; Previous Step</button>
+          <span style="font-size: 0.82rem; color: var(--slate-500);">100% Free Diagnostic Guidance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Preview -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Featured Portfolio</span>
+        <h2 class="section-title">Recent Engineering &amp; Remodel Case Studies</h2>
+        <p class="section-subtitle">Explore how we deliver precision copperwork, residential transformations, and high-capacity commercial piping.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="project-card reveal">
+          <div class="project-thumb">
+            <img src="assets/images/project-bathroom.jpg" alt="Luxury Master Suite Remodel" />
+            <span class="project-tag">Remodeling</span>
+          </div>
+          <div class="project-body">
+            <h3>Oakridge Master Spa Suite</h3>
+            <p>Full PEX-A manifold repipe, concealed thermostatic brass shower valves, and freestanding soaking tub rough-in.</p>
+            <div class="project-meta">
+              <span>Completed in 5 Days</span>
+              <a href="projects.html" class="card-link">Case Study &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal-delay-1">
+          <div class="project-thumb">
+            <img src="assets/images/project-commercial.jpg" alt="Commercial Boiler & Copper Manifold" />
+            <span class="project-tag">Commercial</span>
+          </div>
+          <div class="project-body">
+            <h3>Harborview Medical Boiler Room</h3>
+            <p>Triple-unit condensing tankless cascade system with Type-L soldered copper headers and smart pressure balancing.</p>
+            <div class="project-meta">
+              <span>Completed in 10 Days</span>
+              <a href="projects.html" class="card-link">Case Study &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal-delay-2">
+          <div class="project-thumb">
+            <img src="assets/images/project-kitchen.jpg" alt="Modern Kitchen Sink & Filtration" />
+            <span class="project-tag">Residential</span>
+          </div>
+          <div class="project-body">
+            <h3>Westwood Chef's Kitchen</h3>
+            <p>Under-slab drain relocation, reverse-osmosis filtration manifold, and brushed brass pot-filler installation.</p>
+            <div class="project-meta">
+              <span>Completed in 3 Days</span>
+              <a href="projects.html" class="card-link">Case Study &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials (2-Column Running Marquee with Source Badges) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Verified Client Reviews</span>
+        <h2 class="section-title">Trusted by Homeowners &amp; Builders</h2>
+        <p class="section-subtitle">Real feedback from Google, Facebook, Instagram, and LinkedIn—hover any card to pause.</p>
+      </div>
+
+      <div class="testimonials-marquee-wrap">
+        <!-- Column 1 (Scrolls Up) -->
+        <div class="marquee-col">
+          <div class="marquee-track">
+            <!-- Review 1 (Google) -->
+            <div class="testimonial-card">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source google">
+                  <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.37 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+                  Google
+                </span>
+              </div>
+              <p>"A pipe burst behind our laundry wall at 11 PM. ApexFlow arrived in 35 minutes, repaired the copper line cleanly, and charged the exact flat-rate quote."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">DR</div>
+                <div><strong>Daniel Reynolds</strong><span>Homeowner &bull; Oakridge</span></div>
+              </div>
+            </div>
+
+            <!-- Review 2 (Instagram) -->
+            <div class="testimonial-card">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source instagram">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4z"/></svg>
+                  Instagram
+                </span>
+              </div>
+              <p>"Obsessed with how clean our new brushed-brass rainfall shower looks! Zero exposed caulk mess and perfect water pressure on every floor."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">EC</div>
+                <div><strong>Elena Cruz</strong><span>Interior Stylist &bull; Midtown</span></div>
+              </div>
+            </div>
+
+            <!-- Review 3 (Facebook) -->
+            <div class="testimonial-card">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source facebook">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                  Facebook
+                </span>
+              </div>
+              <p>"They replaced our 18-year-old water heater with a Navien tankless unit in one afternoon. Endless hot water now and our gas bill dropped."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">KW</div>
+                <div><strong>Kevin Walsh</strong><span>Homeowner &bull; Westwood</span></div>
+              </div>
+            </div>
+
+            <!-- Review 4 (LinkedIn) -->
+            <div class="testimonial-card">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source linkedin">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  LinkedIn
+                </span>
+              </div>
+              <p>"They upgraded our restaurant's grease trap and installed a dual tankless system over a single weekend with zero downtime for Monday service."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">MT</div>
+                <div><strong>Marcus Thorne</strong><span>Operations Director &bull; Bistro 42</span></div>
+              </div>
+            </div>
+
+            <!-- Duplicate Col 1 for seamless loop -->
+            <div class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source google">Google</span>
+              </div>
+              <p>"A pipe burst behind our laundry wall at 11 PM. ApexFlow arrived in 35 minutes, repaired the copper line cleanly, and charged the exact flat-rate quote."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">DR</div>
+                <div><strong>Daniel Reynolds</strong><span>Homeowner &bull; Oakridge</span></div>
+              </div>
+            </div>
+            <div class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source instagram">Instagram</span>
+              </div>
+              <p>"Obsessed with how clean our new brushed-brass rainfall shower looks! Zero exposed caulk mess and perfect water pressure on every floor."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">EC</div>
+                <div><strong>Elena Cruz</strong><span>Interior Stylist &bull; Midtown</span></div>
+              </div>
+            </div>
+            <div class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source facebook">Facebook</span>
+              </div>
+              <p>"They replaced our 18-year-old water heater with a Navien tankless unit in one afternoon. Endless hot water now and our gas bill dropped."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">KW</div>
+                <div><strong>Kevin Walsh</strong><span>Homeowner &bull; Westwood</span></div>
+              </div>
+            </div>
+            <div class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source linkedin">LinkedIn</span>
+              </div>
+              <p>"They upgraded our restaurant's grease trap and installed a dual tankless system over a single weekend with zero downtime for Monday service."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">MT</div>
+                <div><strong>Marcus Thorne</strong><span>Operations Director &bull; Bistro 42</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2 (Scrolls Down) -->
+        <div class="marquee-col reverse">
+          <div class="marquee-track">
+            <!-- Review 5 (LinkedIn) -->
+            <div class="testimonial-card">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source linkedin">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  LinkedIn
+                </span>
+              </div>
+              <p>"As an interior design studio, we rely on ApexFlow for all our luxury bathroom rough-ins. Their brass valve alignment and cleanliness are unmatched."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">SL</div>
+                <div><strong>Sophia Lin</strong><span>Principal Designer &bull; Studio Verve</span></div>
+              </div>
+            </div>
+
+            <!-- Review 6 (Google) -->
+            <div class="testimonial-card">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source google">
+                  <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.37 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+                  Google
+                </span>
+              </div>
+              <p>"Used their HD sewer camera inspection before buying our 1960s home. They caught a root intrusion and hydro-jetted the main line the same week."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">AP</div>
+                <div><strong>Arjun Patel</strong><span>Homeowner &bull; Cedar Hills</span></div>
+              </div>
+            </div>
+
+            <!-- Review 7 (Facebook) -->
+            <div class="testimonial-card">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source facebook">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                  Facebook
+                </span>
+              </div>
+              <p>"ApexShield Pro membership paid for itself on the first visit. Our technician caught a slow toilet flange leak before it ruined our hardwood."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">RH</div>
+                <div><strong>Rachel Hayes</strong><span>Member &bull; Silverlake</span></div>
+              </div>
+            </div>
+
+            <!-- Review 8 (Instagram) -->
+            <div class="testimonial-card">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source instagram">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4z"/></svg>
+                  Instagram
+                </span>
+              </div>
+              <p>"The under-sink RO water filtration and pot-filler installation in our kitchen remodel looks like a work of art. Highly recommend!"</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">NB</div>
+                <div><strong>Noah Bennett</strong><span>Architect &bull; Brookside</span></div>
+              </div>
+            </div>
+
+            <!-- Duplicate Col 2 for seamless loop -->
+            <div class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source linkedin">LinkedIn</span>
+              </div>
+              <p>"As an interior design studio, we rely on ApexFlow for all our luxury bathroom rough-ins. Their brass valve alignment and cleanliness are unmatched."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">SL</div>
+                <div><strong>Sophia Lin</strong><span>Principal Designer &bull; Studio Verve</span></div>
+              </div>
+            </div>
+            <div class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source google">Google</span>
+              </div>
+              <p>"Used their HD sewer camera inspection before buying our 1960s home. They caught a root intrusion and hydro-jetted the main line the same week."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">AP</div>
+                <div><strong>Arjun Patel</strong><span>Homeowner &bull; Cedar Hills</span></div>
+              </div>
+            </div>
+            <div class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source facebook">Facebook</span>
+              </div>
+              <p>"ApexShield Pro membership paid for itself on the first visit. Our technician caught a slow toilet flange leak before it ruined our hardwood."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">RH</div>
+                <div><strong>Rachel Hayes</strong><span>Member &bull; Silverlake</span></div>
+              </div>
+            </div>
+            <div class="testimonial-card" aria-hidden="true">
+              <div class="testimonial-top">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-source instagram">Instagram</span>
+              </div>
+              <p>"The under-sink RO water filtration and pot-filler installation in our kitchen remodel looks like a work of art. Highly recommend!"</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">NB</div>
+                <div><strong>Noah Bennett</strong><span>Architect &bull; Brookside</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <div>
+          <h2>Need a Master Plumber Today?</h2>
+          <p>Book online in 60 seconds or call our 24/7 emergency dispatch line for immediate assistance.</p>
+        </div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="contact.html" class="btn btn-primary">Book Online Now</a>
+          <a href="tel:+18005550199" class="btn btn-secondary">Call (800) 555-0199</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg width="38" height="38" viewBox="0 0 48 48" fill="none"><path d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5L24 3Z" fill="#132A42"/><path d="M16 30V21C16 17.6863 18.6863 15 22 15H31" stroke="#EA580C" stroke-width="3.8" stroke-linecap="round"/><path d="M28.5 23.5C28.5 23.5 33 28.2 33 31.2C33 33.6853 30.9853 35.7 28.5 35.7C26.0147 35.7 24 33.6853 24 31.2C24 28.2 28.5 23.5 28.5 23.5Z" fill="#38BDF8"/></svg>
+            </div>
+            <div class="logo-text">
+              <strong style="color: #fff;">Apex<em>Flow</em></strong>
+              <small>Plumbing &amp; Mechanical</small>
+            </div>
+          </a>
+          <p>Precision residential &amp; commercial plumbing engineering. Licensed, bonded, and committed to transparent pricing since 2011.</p>
+          <div class="social-links">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="service-areas.html">Service Areas</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Core Services</h4>
+          <ul>
+            <li><a href="services.html">24/7 Emergency Plumbing</a></li>
+            <li><a href="services.html">Water Heater Installation</a></li>
+            <li><a href="services.html">Hydro-Jet Drain Cleaning</a></li>
+            <li><a href="services.html">Whole-Home Repiping</a></li>
+            <li><a href="services.html">Bathroom &amp; Kitchen Remodels</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Dispatch</h4>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>420 Industrial Pkwy, Suite 110<br />Metro City, ST 90210</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>(800) 555-0199 (24/7)</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>dispatch@apexflowplumbing.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 ApexFlow Plumbing &amp; Mechanical LLC. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
