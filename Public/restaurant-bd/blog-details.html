@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>আর্টিকেল | এমবার অ্যান্ড সেজ জার্নাল</title>
+  <meta name="description" content="এমবার অ্যান্ড সেজ-এর রন্ধন গল্প, শেফের রেসিপি ও মৌসুমি গাইড পড়ুন।">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main style="padding-top:var(--header-height);">
+    <section class="section" style="padding-top:44px;">
+      <div class="container-narrow">
+        <nav class="breadcrumbs" style="color:var(--text-muted);margin-bottom:26px;" aria-label="Breadcrumb">
+          <a href="index.html">হোম</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <a href="blog.html">ব্লগ</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <span class="current" id="crumbArticleTitle">আর্টিকেল</span>
+        </nav>
+
+        <div id="blogArticleContainer"></div>
+      </div>
+    </section>
+
+    <section class="section section-warm">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">আরও পড়ুন</span>
+            <h2 class="section-title">জার্নালের আরও লেখা</h2>
+          </div>
+          <a href="blog.html" class="btn btn-outline btn-sm">সব আর্টিকেল</a>
+        </div>
+        <div class="blog-grid" id="relatedBlogsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/blog.js"></script>
+</body>
+</html>

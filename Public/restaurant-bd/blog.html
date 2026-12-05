@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>কালিনারি জার্নাল ও ব্লগ | এমবার অ্যান্ড সেজ কিচেন অ্যান্ড গ্রিল</title>
+  <meta name="description" content="উড-ফায়ার্ড কিচেনের গল্প, শেফের রেসিপি, দেশীয় খামার ও ফুড পেয়ারিং গাইড।">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="page-banner-bg">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=80" alt="Ember and Sage culinary journal">
+      </div>
+      <div class="page-banner-overlay"></div>
+      <div class="container page-banner-content">
+        <span class="section-eyebrow center">গল্প ও রেসিপি</span>
+        <h1 class="page-banner-title">এমবার অ্যান্ড সেজ জার্নাল</h1>
+        <p class="page-banner-desc">লাইভ-ফায়ার কুকিং, ৭২-ঘণ্টার সাওয়ারডো ও মৌসুমি উপাদান নিয়ে আমাদের কিচেনের গল্প।</p>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">হোম</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <span class="current">ব্লগ</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="featuredBlogWrap" style="margin-bottom:56px;"></div>
+
+        <div class="filter-controls">
+          <div class="filter-pills" id="blogCategoryPills"></div>
+          <div class="search-input-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="blogSearchInput" placeholder="আর্টিকেল খুঁজুন..." aria-label="ব্লগ আর্টিকেল খুঁজুন">
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="newsletter-box reveal">
+          <div>
+            <span class="section-eyebrow">নিউজলেটার</span>
+            <h2 class="section-title light" style="margin-bottom:8px;">মৌসুমি রেসিপি ও অফারের খবর মিস করবেন না</h2>
+            <p style="color:var(--text-light-muted);">শেফ জুবায়েরের নতুন রেসিপি ও বিশেষ ইভেন্টের আমন্ত্রণ সরাসরি ইনবক্সে পান।</p>
+          </div>
+          <form class="newsletter-form" data-newsletter-form>
+            <input type="email" placeholder="আপনার ইমেইল ঠিকানা" required>
+            <button type="submit" class="btn btn-primary">সাবস্ক্রাইব</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/blog.js"></script>
+</body>
+</html>

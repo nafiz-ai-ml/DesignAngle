@@ -5,7 +5,7 @@ import path from 'path'
 
 // Serves static multi-page demo folders inside Public/ (e.g. /travel-agency/, /plumbing/)
 function staticDemoFolderPlugin() {
-  const demoFolders = ['/travel-agency', '/plumbing', '/restaurant']
+  const demoFolders = ['/travel-agency', '/plumbing', '/restaurant', '/restaurant-bd']
   return {
     name: 'static-demo-folders',
     configureServer(server) {

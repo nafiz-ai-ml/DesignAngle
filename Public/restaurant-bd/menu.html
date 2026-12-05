@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>আমাদের মেনু | এমবার অ্যান্ড সেজ কিচেন অ্যান্ড গ্রিল</title>
+  <meta name="description" content="এমবার অ্যান্ড সেজ-এর উড-ফায়ার্ড মেনু দেখুন: স্টার্টার্স, ড্রাই-এজড স্টেক, ৭২-ঘণ্টার সাওয়ারডো পিৎজা, হাতে তৈরি পাস্তা, সি-ফুড, ডেজার্ট ও ক্রাফট মকটেল।">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="page-banner-bg">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80" alt="Seasonal menu dishes at Ember and Sage">
+      </div>
+      <div class="page-banner-overlay"></div>
+      <div class="container page-banner-content">
+        <span class="section-eyebrow center">মৌসুমি আয়োজন</span>
+        <h1 class="page-banner-title">আমাদের উড-ফায়ার্ড মেনু</h1>
+        <p class="page-banner-desc">তাজা দেশি-বিদেশি উপাদান, ১০০% হালাল প্রাইম মিট এবং ৭২-ঘণ্টার সাওয়ারডোতে প্রতিদিন তৈরি।</p>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">হোম</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <span class="current">মেনু</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-controls">
+          <div class="filter-pills" id="menuCategoryPills" role="tablist" aria-label="Menu Categories"></div>
+          <div class="filter-search-sort">
+            <div class="search-input-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="menuSearchInput" placeholder="খাবার খুঁজুন..." aria-label="মেনু থেকে খাবার খুঁজুন">
+            </div>
+            <select id="menuSortSelect" class="form-control" style="width:auto;border-radius:var(--radius-full);padding:10px 18px;" aria-label="মেনু সাজান">
+              <option value="default">সাজান: জনপ্রিয়</option>
+              <option value="price-asc">দাম: কম থেকে বেশি</option>
+              <option value="price-desc">দাম: বেশি থেকে কম</option>
+              <option value="rating">সর্বোচ্চ রেটিং</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dietary-filter-row" id="menuDietaryPills" aria-label="Dietary Preferences"></div>
+
+        <p id="menuResultCount" style="font-size:0.88rem;color:var(--text-muted);margin-bottom:24px;"></p>
+
+        <div class="food-grid" id="menuGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/menu.js"></script>
+</body>
+</html>

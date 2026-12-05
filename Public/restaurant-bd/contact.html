@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>যোগাযোগ | এমবার অ্যান্ড সেজ কিচেন অ্যান্ড গ্রিল</title>
+  <meta name="description" content="প্রাইভেট ডাইনিং, কর্পোরেট ইভেন্ট, ক্যাটারিং বা যেকোনো তথ্যের জন্য ঢাকার বনানীতে এমবার অ্যান্ড সেজ-এর সাথে যোগাযোগ করুন।">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="page-banner-bg">
+        <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1600&q=80" alt="এমবার অ্যান্ড সেজ বনানী প্রবেশদ্বার">
+      </div>
+      <div class="page-banner-overlay"></div>
+      <div class="container page-banner-content">
+        <span class="section-eyebrow center">যোগাযোগ করুন</span>
+        <h1 class="page-banner-title">এমবার অ্যান্ড সেজ-এর সাথে যোগাযোগ</h1>
+        <p class="page-banner-desc">প্রাইভেট ইভেন্ট, খাবারের বিশেষ চাহিদা অথবা যেকোনো মতামতের জন্য আমাদের সাথে যোগাযোগ করুন।</p>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">হোম</a>
+          <span class="sep"><i data-lucide="chevron-right" style="width:14px;height:14px;"></i></span>
+          <span class="current">যোগাযোগ</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="features-grid" style="margin-bottom:56px;">
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i data-lucide="map-pin"></i></div>
+            <h3 class="feature-title">আমাদের ঠিকানা</h3>
+            <p class="feature-desc">বাড়ি ৪২, রোড ১১, বনানী<br>ঢাকা ১২১৩, বাংলাদেশ</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i data-lucide="phone"></i></div>
+            <h3 class="feature-title">ফোন ও ইমেইল</h3>
+            <p class="feature-desc">+880 1711-000184<br>hello@emberandsage.com.bd</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i data-lucide="clock"></i></div>
+            <h3 class="feature-title">খোলা থাকার সময়</h3>
+            <p class="feature-desc">রবি–বৃহঃ: দুপুর ১২:০০ – রাত ১০:৩০<br>শুক্র–শনি: দুপুর ১২:০০ – রাত ১১:৩০</p>
+          </div>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-card reveal">
+            <div>
+              <span class="section-eyebrow">বার্তা পাঠান</span>
+              <h2 class="section-title" style="font-size:2.1rem;margin-bottom:18px;">সরাসরি যোগাযোগ ফর্ম</h2>
+              <form id="contactForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="contactName">পূর্ণ নাম *</label>
+                    <input type="text" id="contactName" class="form-control" required placeholder="যেমন: রাফসান চৌধুরী">
+                    <span class="form-error">আপনার নাম লিখুন।</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="contactEmail">ইমেইল *</label>
+                    <input type="email" id="contactEmail" class="form-control" required placeholder="rafsan@example.com">
+                    <span class="form-error">সঠিক ইমেইল দিন।</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="contactPhone">ফোন (ঐচ্ছিক)</label>
+                    <input type="tel" id="contactPhone" class="form-control" placeholder="+880 17XX-XXXXXX">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="contactSubject">বিষয় *</label>
+                    <input type="text" id="contactSubject" class="form-control" required placeholder="প্রাইভেট ডাইনিং / সাধারণ জিজ্ঞাসা">
+                    <span class="form-error">বিষয় লিখুন।</span>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="contactMessage">বার্তা *</label>
+                    <textarea id="contactMessage" class="form-control" rows="4" required placeholder="আমরা আপনাকে কীভাবে সাহায্য করতে পারি?"></textarea>
+                    <span class="form-error">আপনার বার্তা লিখুন।</span>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:20px;width:100%;">বার্তা পাঠান</button>
+              </form>
+              <div id="contactSuccess" style="display:none;padding:24px;background:var(--bg-cream);border-radius:var(--radius-sm);text-align:center;margin-top:16px;">
+                <i data-lucide="check-circle-2" style="width:36px;height:36px;color:var(--success);margin:0 auto 10px;display:block;"></i>
+                <h3 style="margin-bottom:6px;">আপনার বার্তা গৃহীত হয়েছে</h3>
+                <p style="color:var(--text-secondary);font-size:0.92rem;">যোগাযোগ করার জন্য ধন্যবাদ! আমাদের বনানী হসপিটালিটি টিম শীঘ্রই আপনার সাথে যোগাযোগ করবে।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-embed reveal">
+            <iframe
+              title="এমবার অ্যান্ড সেজ বনানী লোকেশন ম্যাপ"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=90.3986%2C23.7887%2C90.4146%2C23.7987&amp;layer=mapnik&amp;marker=23.7937%2C90.4066"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("contactForm");
+      const success = document.getElementById("contactSuccess");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let valid = true;
+        form.querySelectorAll("[required]").forEach((input) => {
+          const group = input.closest(".form-group");
+          const val = input.value.trim();
+          const ok = input.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) : Boolean(val);
+          group?.classList.toggle("has-error", !ok);
+          if (!ok) valid = false;
+        });
+        if (!valid) {
+          window.showToast("অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য পূরণ করুন।", "error");
+          return;
+        }
+        form.style.display = "none";
+        success.style.display = "block";
+        window.refreshIcons?.();
+        window.showToast("বার্তা সফলভাবে পাঠানো হয়েছে!", "success");
+      });
+    });
+  </script>
+</body>
+</html>

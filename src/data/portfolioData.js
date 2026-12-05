@@ -257,6 +257,45 @@ export const portfolioData = [
       'Concept Project — Independently Designed & Developed by DesignAngle. Built as a live industry demo for restaurants; not a commissioned client engagement.'
   },
   {
+    id: 'ember-sage-bd-restaurant-demo',
+    slug: 'ember-and-sage-bd',
+    title: 'Ember & Sage BD — Bengali Restaurant & Online Ordering Demo (Dhaka)',
+    category: 'Restaurant',
+    projectType: 'Concept / Demo Project',
+    industry: 'Restaurant',
+    badge: 'Live Demo (Bengali)',
+    liveUrl: '/restaurant-bd/',
+    isConcept: true,
+    conceptLabel: 'Concept Project — Independently Designed & Developed by DesignAngle',
+    summary:
+      'A 12-page Bengali-language restaurant demo website tailored for dining brands in Dhaka (Banani), featuring interactive food menus, online order cart, table reservations, and mobile-first typography.',
+    client: 'Demo Site — Restaurant Industry (Bangladesh)',
+    role: 'Bengali UI/UX Design, Hospitality Architecture & Frontend Development',
+    challenge:
+      'Local restaurants in Bangladesh often rely solely on social media posts or third-party delivery apps without a dedicated Bengali website for direct reservations and brand storytelling.',
+    solution:
+      'Built a complete 12-page Bengali restaurant demo using Anek Bangla & Hind Siliguri typography, interactive menu filtering, online cart ordering, and a table reservation system.',
+    keyFeatures: [
+      '12 complete Bengali-language pages (Home, Menu, Order, Reservation, Gallery, Blog)',
+      'Custom Bengali typography (Anek Bangla & Hind Siliguri)',
+      'Interactive menu filtering & online order cart flow',
+      'Dedicated table reservation & Banani location contact pages'
+    ],
+    deliverables: [
+      'Multi-page responsive Bengali HTML, CSS & JavaScript build',
+      'Interactive menu, cart & reservation modules',
+      'Mobile-first hospitality UI & gallery',
+      'Hosted live at /restaurant-bd/'
+    ],
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Bengali Typography'],
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+    screenshots: [
+      'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80'
+    ],
+    disclosure:
+      'Concept Project — Independently Designed & Developed by DesignAngle. Built as a live Bengali-language industry demo for restaurants in Bangladesh; not a commissioned client engagement.'
+  },
+  {
     id: 'solstice-voyages-demo',
     slug: 'solstice-voyages',
     title: 'Solstice Voyages — Curated Travel & Tourism Agency Demo',
